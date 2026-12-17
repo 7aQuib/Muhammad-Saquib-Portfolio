@@ -27,7 +27,7 @@ const skillsData = [
 
 export function Skills() {
   return (
-    <section id="skills" className="py-14 md:py-20 bg-background border-y border-border relative">
+    <section id="skills" className="scroll-mt-24 py-14 md:py-20 bg-background border-y border-border relative">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-12 gap-4">
           <div>

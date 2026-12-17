@@ -79,7 +79,7 @@ export function Testimonials() {
   };
 
   return (
-    <section id="testimonials" className="py-12 md:py-16 bg-background border-y-2 border-border overflow-hidden">
+    <section id="testimonials" className="scroll-mt-24 py-12 md:py-16 bg-background border-y-2 border-border overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">

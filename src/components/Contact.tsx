@@ -29,7 +29,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-14 md:py-20 relative z-10">
+    <section id="contact" className="scroll-mt-24 py-14 md:py-20 relative z-10">
       {/* Bold Accessible Vermilion CTA Banner */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 md:mb-14">
         <div className="bg-accent-solid text-white rounded-[2.5rem] p-8 sm:p-12 md:p-16 relative overflow-hidden shadow-2xl">

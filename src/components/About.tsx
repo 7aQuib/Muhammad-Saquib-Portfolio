@@ -10,7 +10,7 @@ export function About() {
   const containerRef = useRef<HTMLElement>(null);
 
   return (
-    <section id="about" ref={containerRef} className="py-14 md:py-20 bg-background overflow-hidden relative">
+    <section id="about" ref={containerRef} className="scroll-mt-24 py-14 md:py-20 bg-background overflow-hidden relative">
       <Container className="space-y-16 md:space-y-24">
 
         {/* 1. About Hero / Creative Manifesto Section */}

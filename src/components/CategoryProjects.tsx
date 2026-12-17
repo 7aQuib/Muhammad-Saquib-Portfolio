@@ -104,7 +104,7 @@ export function CategoryProjects() {
 
   return (
     <>
-      <section id="projects" className="py-14 md:py-20 bg-background border-t border-border/80 relative">
+      <section id="projects" className="scroll-mt-24 py-14 md:py-20 bg-background border-t border-border/80 relative">
         <Container>
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-10">

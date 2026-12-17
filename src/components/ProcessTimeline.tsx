@@ -106,10 +106,10 @@ export function ProcessTimeline() {
     <section
       id="process"
       ref={containerRef}
-      className="relative md:h-[260vh] bg-background border-t-2 border-border/80"
+      className="scroll-mt-24 relative md:h-[260vh] bg-background border-t-2 border-border/80"
     >
       {/* MOBILE FRIENDLY INTERACTIVE VIEW (< md): No awkward 260vh vertical trap or navbar overlap */}
-      <div className="block md:hidden py-16 px-4 sm:px-6">
+      <div className="block md:hidden pt-24 pb-16 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           <div className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-card rounded-full border border-border text-[11px] font-mono uppercase tracking-[0.2em] text-muted-foreground mb-3 shadow-sm">

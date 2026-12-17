@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -20,14 +20,20 @@ interface Step {
 export default function ProcessRoadmap({ steps }: { steps: Step[] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const stepRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [hasMounted, setHasMounted] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [revealedCount, setRevealedCount] = useState(1);
   const prefersReducedMotion = useReducedMotion();
+  const reduceMotion = hasMounted && Boolean(prefersReducedMotion);
 
-  // Track bidirectional scroll progress cleanly across the Roadmap section
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  // Span full vertical travel of the Roadmap across laptop, 1080p desktop, and mobile
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start 75%", "end 65%"],
+    offset: ["start 80%", "end 40%"],
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
@@ -36,7 +42,7 @@ export default function ProcessRoadmap({ steps }: { steps: Step[] }) {
     restDelta: 0.001,
   });
 
-  // Dynamically reveal steps scrolling down and retract/reverse scrolling up
+  // Dynamically reveal steps while scrolling down and retract/reverse while scrolling up
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (!steps.length) return;
     const clamped = Math.min(1, Math.max(0, latest));
@@ -95,10 +101,10 @@ export default function ProcessRoadmap({ steps }: { steps: Step[] }) {
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={currentStep.step}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
-                  transition={{ duration: 0.22, ease: "easeOut" }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
                 >
                   <h3 className="text-2xl font-display font-bold text-foreground mb-2.5">
                     {currentStep.title}
@@ -118,7 +124,7 @@ export default function ProcessRoadmap({ steps }: { steps: Step[] }) {
                 <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
                   <motion.div
                     className="h-full bg-accent-solid rounded-full origin-left"
-                    style={{ scaleX: prefersReducedMotion ? (activeIndex + 1) / steps.length : smoothProgress }}
+                    style={{ scaleX: smoothProgress }}
                   />
                 </div>
               </div>
@@ -133,16 +139,16 @@ export default function ProcessRoadmap({ steps }: { steps: Step[] }) {
                 aria-hidden="true"
                 className="absolute left-3 sm:left-3.5 top-5 bottom-5 w-0.5 bg-border rounded-full"
               />
-              {/* Bidirectional Animated Accent Spine (draws down on scroll down, retracts up on scroll up) */}
+              {/* Bidirectional Animated Accent Spine */}
               <motion.div
                 aria-hidden="true"
                 className="absolute left-3 sm:left-3.5 top-5 bottom-5 w-0.5 bg-accent-solid rounded-full origin-top"
-                style={{ scaleY: prefersReducedMotion ? 1 : smoothProgress }}
+                style={{ scaleY: smoothProgress }}
               />
 
               {steps.map((step, idx) => {
                 const isActive = activeIndex === idx;
-                const isRevealed = prefersReducedMotion || idx < revealedCount;
+                const isRevealed = idx < revealedCount;
 
                 return (
                   <button
@@ -154,7 +160,7 @@ export default function ProcessRoadmap({ steps }: { steps: Step[] }) {
                     aria-current={isActive ? "step" : undefined}
                     aria-expanded={isRevealed}
                     onClick={() => handleStepClick(idx)}
-                    className={`relative w-full text-left rounded-2xl border p-5 sm:p-6 transition-all duration-400 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    className={`relative w-full text-left rounded-2xl border p-5 sm:p-6 transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                       isActive
                         ? "bg-card border-accent/55 shadow-lg translate-x-0"
                         : isRevealed
@@ -197,7 +203,7 @@ export default function ProcessRoadmap({ steps }: { steps: Step[] }) {
 
                     {/* Bidirectional Animated Reveal / Collapse Drawer */}
                     <div
-                      className={`grid transition-[grid-template-rows,margin] duration-400 ease-out ${
+                      className={`grid transition-[grid-template-rows,margin] duration-300 ease-out ${
                         isRevealed ? "grid-rows-[1fr] mt-2" : "grid-rows-[0fr] mt-0"
                       }`}
                     >

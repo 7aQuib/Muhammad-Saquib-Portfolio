@@ -46,16 +46,14 @@ interface ProjectCardProps {
 
 function ProjectShowcaseCard({ project, featured, onSelect }: ProjectCardProps) {
   return (
-    <motion.button
-      type="button"
+    <motion.article
       layout
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.3 }}
       onClick={() => onSelect(project.id)}
-      aria-label={`Inspect ${project.shortTitle} case study`}
-      className={`group relative flex flex-col bg-card rounded-3xl border border-border/90 overflow-hidden shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_22px_54px_rgba(0,0,0,0.08)] hover:border-accent/45 transition-all duration-500 hover:-translate-y-1 cursor-pointer text-left w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+      className={`group relative flex flex-col bg-card rounded-3xl border border-border/90 overflow-hidden shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_22px_54px_rgba(0,0,0,0.08)] hover:border-accent/45 transition-all duration-500 hover:-translate-y-1 cursor-pointer text-left w-full focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 ${
         featured ? "md:col-span-2 lg:grid lg:grid-cols-12 lg:items-stretch" : ""
       }`}
       data-cursor="hover"
@@ -108,13 +106,22 @@ function ProjectShowcaseCard({ project, featured, onSelect }: ProjectCardProps) 
             </div>
           </div>
 
-          {/* Case Title */}
+          {/* Case Title (primary accessible button covering card via after:inset-0) */}
           <h3
             className={`font-display font-bold text-foreground group-hover:text-accent transition-colors leading-[1.15] mb-1.5 ${
               featured ? "text-2xl sm:text-3xl lg:text-[2rem]" : "text-xl sm:text-2xl"
             }`}
           >
-            {project.shortTitle}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect(project.id);
+              }}
+              className="text-left focus:outline-none after:content-[''] after:absolute after:inset-0 after:z-10"
+            >
+              {project.shortTitle}
+            </button>
           </h3>
 
           <p className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider mb-3">
@@ -164,7 +171,7 @@ function ProjectShowcaseCard({ project, featured, onSelect }: ProjectCardProps) 
           </span>
         </div>
       </div>
-    </motion.button>
+    </motion.article>
   );
 }
 

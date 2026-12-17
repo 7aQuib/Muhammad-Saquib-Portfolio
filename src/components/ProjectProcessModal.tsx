@@ -310,7 +310,7 @@ export function ProjectProcessModal({
                           <button
                             type="button"
                             onClick={() => setLightboxImage(phase.image)}
-                            aria-label={`Enlarge Phase ${phase.number} visual: ${phase.title}`}
+                            aria-label={`Phase ${phase.number} Asset — Enlarge ${phase.title}`}
                             className="lg:col-span-5 relative aspect-[16/11] w-full rounded-2xl overflow-hidden bg-muted/40 border border-border/80 shadow-md group/img cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                           >
                             <Image
@@ -375,8 +375,8 @@ export function ProjectProcessModal({
                 <button
                   type="button"
                   onClick={() => onSelectProject(prevProject.id)}
+                  title={`Previous case study: ${prevProject.title}`}
                   className="px-3.5 py-2 min-h-[40px] rounded-xl border border-border bg-muted/40 hover:bg-muted text-xs font-mono uppercase tracking-wider text-foreground transition-all inline-flex items-center gap-1.5 cursor-pointer"
-                  aria-label={`Previous case study: ${prevProject.title}`}
                 >
                   <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Prev</span>
@@ -387,8 +387,8 @@ export function ProjectProcessModal({
                 <button
                   type="button"
                   onClick={() => onSelectProject(nextProject.id)}
+                  title={`Next case study: ${nextProject.title}`}
                   className="px-3.5 py-2 min-h-[40px] rounded-xl border border-border bg-muted/40 hover:bg-muted text-xs font-mono uppercase tracking-wider text-foreground transition-all inline-flex items-center gap-1.5 cursor-pointer"
-                  aria-label={`Next case study: ${nextProject.title}`}
                 >
                   <span>Next: {nextProject.title.split(" ")[0]}</span>
                   <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />

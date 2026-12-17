@@ -1,110 +1,239 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock } from "lucide-react";
 import Container from "@/components/ui/Container";
 import { ProjectProcessModal } from "@/components/ProjectProcessModal";
+import {
+  allProjectsCaseStudies,
+  showcaseProjectsOrder,
+  type ProjectDetail,
+  type ShowcaseCategory,
+} from "@/data/caseStudiesProcess";
 
-import imgBranding from "@/Assets/Images/Branding.png";
-import imgPackaging from "@/Assets/Images/Packaging design.png";
-import imgSocial from "@/Assets/Images/social media kit.png";
-
-type Category = "All" | "Branding" | "Packaging" | "Social Media Creative" | "Ads Campaign Creatives";
-
-interface ProjectItem {
-  id: string;
-  title: string;
-  category: Category;
-  categoryLabel: string;
-  tag: string;
-  description: string;
-  image: any;
-  externalLink?: string;
-}
-
-const projectsData: ProjectItem[] = [
-  {
-    id: "juice-pop-brand",
-    title: "JUICE POP — Brand Identity",
-    category: "Branding",
-    categoryLabel: "Brand Identity",
-    tag: "Custom Lettering & 3D Brandmark",
-    description: "Bespoke inflated wordmark with vibrant, tactile pop aesthetics designed for instant youth recognition.",
-    image: "/images/Design Gallery/juice-pop/Artboard 1.jpg"
-  },
-  {
-    id: "juice-pop-packaging",
-    title: "JUICE POP — Packaging System",
-    category: "Packaging",
-    categoryLabel: "Packaging Design",
-    tag: "360° Can Graphics & Flavour Architecture",
-    description: "Five-sku fruit soda line with high-saturation chromatic coding, spot UV textures, and bold shelf standout.",
-    image: "/images/Design Gallery/juice-pop/Artboard 2.jpg"
-  },
-  {
-    id: "kus-organic",
-    title: "KUS Organic — Litchi Lemonade",
-    category: "Packaging",
-    categoryLabel: "Packaging Design",
-    tag: "Beverage Packaging & Art Direction",
-    description: "Art-directed bottle label and 3D splash visualization for a premium organic fruit beverage line.",
-    image: imgPackaging,
-    externalLink: "https://www.behance.net/ansarisaquib3"
-  },
-  {
-    id: "display-ads-campaign",
-    title: "Omnichannel Ads Campaign Creatives",
-    category: "Ads Campaign Creatives",
-    categoryLabel: "Ads Campaign",
-    tag: "High-Conversion Performance Banners",
-    description: "Multi-format digital banner suites, performance ad variations, and billboard creatives that drive commercial ROI.",
-    image: "/images/Design Gallery/Display Banners/Artboard 4.png",
-    externalLink: "https://www.behance.net/ansarisaquib3"
-  },
-  {
-    id: "social-launch-kit",
-    title: "Dynamic Social Media Creative System",
-    category: "Social Media Creative",
-    categoryLabel: "Social Creative",
-    tag: "Instagram Carousels & Launch Creatives",
-    description: "Thumb-stopping social templates, promotional teasers, and cohesive story kits for modern consumer brands.",
-    image: imgSocial,
-    externalLink: "https://www.behance.net/ansarisaquib3"
-  },
-  {
-    id: "vismora-identity",
-    title: "Strategic Brand Identity Architecture",
-    category: "Branding",
-    categoryLabel: "Brand Identity",
-    tag: "Comprehensive Visual Guidelines",
-    description: "Scalable corporate guidelines, typography hierarchy, responsive vector logomarks, and brand bible assets.",
-    image: imgBranding,
-    externalLink: "https://www.behance.net/ansarisaquib3"
-  }
+const CATEGORIES: ShowcaseCategory[] = [
+  "All",
+  "Branding",
+  "Packaging",
+  "Social Media Creative",
+  "Ads Campaign Creatives",
 ];
 
+function getCategoryCount(cat: ShowcaseCategory): number {
+  if (cat === "All") return showcaseProjectsOrder.length;
+  return showcaseProjectsOrder.filter((item) => item.category === cat).length;
+}
+
+/**
+ * Determine whether a card should span full width (featured split card)
+ * so every filter view forms balanced rows without orphan blank slots.
+ */
+function isFeaturedSplitCard(index: number, total: number): boolean {
+  if (total === 1) return true;
+  if (total % 2 === 1) return index === 0;
+  // Bracket 6+ item views with a flagship opener and closing enterprise feature
+  return total >= 6 && (index === 0 || index === total - 1);
+}
+
+interface ProjectCardProps {
+  project: ProjectDetail;
+  featured: boolean;
+  onSelect: (id: string) => void;
+}
+
+function ProjectShowcaseCard({ project, featured, onSelect }: ProjectCardProps) {
+  return (
+    <motion.button
+      type="button"
+      layout
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.97 }}
+      transition={{ duration: 0.3 }}
+      onClick={() => onSelect(project.id)}
+      aria-label={`Inspect ${project.shortTitle} case study`}
+      className={`group relative flex flex-col bg-card rounded-3xl border border-border/90 overflow-hidden shadow-[0_8px_28px_rgba(0,0,0,0.03)] hover:shadow-[0_22px_54px_rgba(0,0,0,0.08)] hover:border-accent/45 transition-all duration-500 hover:-translate-y-1 cursor-pointer text-left w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+        featured ? "md:col-span-2 lg:grid lg:grid-cols-12 lg:items-stretch" : ""
+      }`}
+      data-cursor="hover"
+      data-cursor-label="CASE STUDY"
+    >
+      {/* Pure, Unobstructed Artwork Frame (zero floating badges covering design work) */}
+      <div
+        className={`relative w-full overflow-hidden bg-muted/40 ${
+          featured
+            ? "aspect-[16/10] lg:aspect-auto lg:min-h-[410px] lg:col-span-7"
+            : "aspect-[16/10]"
+        }`}
+      >
+        <Image
+          src={project.heroImage}
+          alt={project.shortTitle}
+          fill
+          sizes={featured ? "(max-width: 1024px) 100vw, 58vw" : "(max-width: 768px) 100vw, 50vw"}
+          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+        {/* Secondary artboard crossfade on desktop hover */}
+        <Image
+          src={project.hoverImage}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes={featured ? "(max-width: 1024px) 100vw, 58vw" : "(max-width: 768px) 100vw, 50vw"}
+          className="hidden md:block object-cover object-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"
+        />
+      </div>
+
+      {/* Editorial Card Body & Commercial Proof */}
+      <div
+        className={`p-6 sm:p-7 md:p-8 flex flex-col justify-between flex-1 w-full ${
+          featured ? "lg:col-span-5 lg:border-l lg:border-border/60" : ""
+        }`}
+      >
+        <div>
+          {/* Compact Metadata Eyebrow */}
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="text-accent font-bold">{project.indexNumber}</span>
+              <span aria-hidden="true" className="text-border">•</span>
+              <span className="text-foreground font-semibold">{project.categoryLabel}</span>
+            </div>
+
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground">
+              <Clock className="w-3 h-3" aria-hidden="true" />
+              <span>{project.timeframe}</span>
+            </div>
+          </div>
+
+          {/* Case Title */}
+          <h3
+            className={`font-display font-bold text-foreground group-hover:text-accent transition-colors leading-[1.15] mb-1.5 ${
+              featured ? "text-2xl sm:text-3xl lg:text-[2rem]" : "text-xl sm:text-2xl"
+            }`}
+          >
+            {project.shortTitle}
+          </h3>
+
+          <p className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider mb-3">
+            {project.client} — {project.tag}
+          </p>
+
+          <p
+            className={`text-sm font-sans text-muted-foreground leading-relaxed ${
+              featured ? "line-clamp-3 mb-5" : "line-clamp-2 mb-4"
+            }`}
+          >
+            {project.cardSummary}
+          </p>
+
+          {/* Deliverables tags (surfaced cleanly on featured split cards) */}
+          {featured && (
+            <div className="flex flex-wrap gap-1.5 mb-5">
+              {project.deliverables.map((item) => (
+                <span
+                  key={item}
+                  className="px-2.5 py-1 rounded-full bg-muted/60 border border-border/80 text-[11px] font-mono text-foreground/90"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Single Clear Action + Proof Metric Footer */}
+        <div className="mt-4 pt-4 border-t border-border/60 flex items-center justify-between gap-3 w-full">
+          <div className="inline-flex items-baseline gap-2 min-w-0">
+            <span className="text-sm sm:text-base font-display font-bold text-foreground whitespace-nowrap">
+              {project.headlineMetric.value}
+            </span>
+            <span className="text-[11px] font-mono text-muted-foreground truncate">
+              {project.headlineMetric.label}
+            </span>
+          </div>
+
+          <span className="text-xs font-mono uppercase tracking-wider text-accent font-bold inline-flex items-center gap-1.5 whitespace-nowrap group-hover:underline">
+            <span>Explore Case Study</span>
+            <ArrowRight
+              className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </span>
+        </div>
+      </div>
+    </motion.button>
+  );
+}
+
 export function CategoryProjects() {
-  const [activeTab, setActiveTab] = useState<Category>("All");
+  const [activeTab, setActiveTab] = useState<ShowcaseCategory>("All");
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
-  const categories: Category[] = [
-    "All",
-    "Branding",
-    "Packaging",
-    "Social Media Creative",
-    "Ads Campaign Creatives"
-  ];
+  // Sync deep-linked ?case=<id> on mount and handle browser Back/Forward
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const caseParam = params.get("case");
+      if (caseParam && allProjectsCaseStudies[caseParam]) {
+        setSelectedProjectId(caseParam);
+      } else {
+        setSelectedProjectId(null);
+      }
+    };
 
-  const filteredProjects = activeTab === "All"
-    ? projectsData
-    : projectsData.filter((item) => item.category === activeTab);
+    syncFromUrl();
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
+  }, []);
+
+  const openProjectModal = useCallback((projectId: string) => {
+    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+      openerRef.current = document.activeElement;
+    }
+    setSelectedProjectId(projectId);
+
+    const url = new URL(window.location.href);
+    const currentCase = url.searchParams.get("case");
+    url.searchParams.set("case", projectId);
+    if (!url.hash) url.hash = "projects";
+
+    if (currentCase) {
+      window.history.replaceState({ caseId: projectId }, "", url.toString());
+    } else {
+      window.history.pushState({ caseId: projectId }, "", url.toString());
+    }
+  }, []);
+
+  const closeProjectModal = useCallback(() => {
+    setSelectedProjectId(null);
+
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("case")) {
+      url.searchParams.delete("case");
+      window.history.replaceState({}, "", url.toString());
+    }
+
+    // Restore focus cleanly to the card that opened the modal
+    requestAnimationFrame(() => {
+      openerRef.current?.focus();
+    });
+  }, []);
+
+  const filteredProjects =
+    activeTab === "All"
+      ? showcaseProjectsOrder
+      : showcaseProjectsOrder.filter((item) => item.category === activeTab);
 
   return (
     <>
-      <section id="projects" className="scroll-mt-24 py-14 md:py-20 bg-background border-t border-border/80 relative">
+      <section
+        id="projects"
+        className="scroll-mt-24 py-14 md:py-20 bg-background border-t border-border/80 relative"
+      >
         <Container>
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-10">
@@ -122,7 +251,7 @@ export function CategoryProjects() {
 
             <div className="flex items-center gap-4">
               <span className="hidden sm:inline text-xs font-mono text-muted-foreground uppercase tracking-wider">
-                Click any project to inspect case study
+                Select any project to read the case study
               </span>
               <Link
                 href="https://www.behance.net/ansarisaquib3"
@@ -130,16 +259,24 @@ export function CategoryProjects() {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 text-xs md:text-sm font-mono uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors py-2 min-h-[40px]"
               >
-                <span>View all projects</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                <span>View on Behance</span>
+                <ArrowUpRight
+                  className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </div>
 
-          {/* Category Filter Tabs */}
-          <div role="tablist" aria-label="Filter projects by category" className="flex items-center gap-2 overflow-x-auto pb-2 mb-6 md:mb-8 scrollbar-none">
-            {categories.map((cat) => {
+          {/* Category Filter Tabs with Item Counts */}
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="flex items-center gap-2 overflow-x-auto pb-2 mb-6 md:mb-8 scrollbar-none"
+          >
+            {CATEGORIES.map((cat) => {
               const isActive = activeTab === cat;
+              const count = getCategoryCount(cat);
               return (
                 <button
                   key={cat}
@@ -147,93 +284,35 @@ export function CategoryProjects() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(cat)}
-                  className={`px-5 py-2.5 min-h-[44px] rounded-full text-xs font-mono uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer border ${
+                  className={`px-4 sm:px-5 py-2.5 min-h-[44px] rounded-full text-xs font-mono uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer border inline-flex items-center gap-2 ${
                     isActive
                       ? "bg-foreground text-background border-foreground font-bold shadow-sm"
                       : "bg-card/70 text-muted-foreground border-border hover:border-foreground/30 hover:text-foreground"
                   }`}
                 >
-                  {cat === "All" ? "All Works" : cat}
+                  <span>{cat === "All" ? "All Works" : cat}</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                      isActive ? "bg-background/20 text-background" : "bg-muted text-muted-foreground"
+                    }`}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          {/* 2-Column Responsive Card Grid */}
-          <motion.div
-            layout
-            className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8"
-          >
+          {/* Featured-First Editorial Bento Grid */}
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project) => (
-                <motion.button
+              {filteredProjects.map((project, index) => (
+                <ProjectShowcaseCard
                   key={project.id}
-                  type="button"
-                  layout
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  onClick={() => setSelectedProjectId(project.id)}
-                  className="group relative flex flex-col bg-card rounded-3xl border border-border overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:border-accent/40 transition-all duration-500 hover:-translate-y-1.5 cursor-pointer text-left w-full"
-                  data-cursor="hover"
-                  data-cursor-label="CASE STUDY"
-                >
-                  {/* Image Container */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted/40">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-
-                    {/* Category pill on image */}
-                    <div className="absolute top-4 left-4 z-10">
-                      <span className="px-3.5 py-1.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-black/75 text-white backdrop-blur-md border border-white/15 font-bold">
-                        {project.categoryLabel}
-                      </span>
-                    </div>
-
-                    {/* Pop-up trigger badge */}
-                    <div className="absolute top-4 right-4 z-10 px-3 py-1.5 rounded-full bg-white text-[#141414] flex items-center gap-1.5 opacity-95 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300 shadow-md">
-                      <Sparkles className="w-3.5 h-3.5 text-[#C8320F]" aria-hidden="true" />
-                      <span className="text-[10px] font-mono uppercase tracking-wider font-bold">Case Study</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </div>
-                  </div>
-
-                  {/* Card Meta Content */}
-                  <div className="p-6 md:p-8 flex flex-col justify-between flex-1 w-full">
-                    <div>
-                      <div className="flex items-center justify-between gap-4 mb-2">
-                        <h3 className="text-xl md:text-2xl font-display font-bold text-foreground group-hover:text-accent transition-colors">
-                          {project.title}
-                        </h3>
-                        <span className="text-muted-foreground group-hover:text-accent transition-colors">
-                          <ArrowUpRight className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
-                        </span>
-                      </div>
-                      <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
-                        {project.tag}
-                      </p>
-                      <p className="text-sm font-sans text-muted-foreground line-clamp-2 leading-relaxed">
-                        {project.description}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 pt-4 border-t border-border/60 flex items-center justify-between w-full">
-                      <span className="text-xs font-mono uppercase tracking-wider text-accent font-bold group-hover:underline flex items-center gap-1">
-                        <span>Inspect Working Process</span>
-                        <span aria-hidden="true">→</span>
-                      </span>
-                      <span className="text-[11px] font-mono text-muted-foreground">
-                        5 Phases Breakdown
-                      </span>
-                    </div>
-                  </div>
-                </motion.button>
+                  project={project}
+                  featured={isFeaturedSplitCard(index, filteredProjects.length)}
+                  onSelect={openProjectModal}
+                />
               ))}
             </AnimatePresence>
           </motion.div>
@@ -243,8 +322,9 @@ export function CategoryProjects() {
       {/* Case Study Working Process Pop-up Window */}
       <ProjectProcessModal
         isOpen={!!selectedProjectId}
-        onClose={() => setSelectedProjectId(null)}
+        onClose={closeProjectModal}
         projectId={selectedProjectId}
+        onSelectProject={openProjectModal}
       />
     </>
   );

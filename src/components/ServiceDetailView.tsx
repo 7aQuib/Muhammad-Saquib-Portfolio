@@ -19,7 +19,7 @@ export function ServiceDetailView({ service }: { service: ServiceCatalogEntry })
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground font-sans overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-background text-foreground font-sans overflow-x-clip">
       <Navbar />
 
       <main className="flex-1 pt-28 md:pt-36 pb-16 md:pb-24">

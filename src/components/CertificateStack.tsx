@@ -137,10 +137,10 @@ export function CertificateStack() {
         <button
           type="button"
           onClick={cyclePrev}
-          aria-label="Previous certificate"
           className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full border border-border bg-card text-xs font-mono uppercase tracking-wider text-foreground hover:border-accent transition-colors"
         >
-          <ChevronLeft className="w-4 h-4" aria-hidden="true" /> Prev
+          <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          <span>Prev<span className="sr-only">ious certificate</span></span>
         </button>
         <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
           Swipe or click
@@ -148,10 +148,10 @@ export function CertificateStack() {
         <button
           type="button"
           onClick={cycleNext}
-          aria-label="Next certificate"
           className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full border border-border bg-card text-xs font-mono uppercase tracking-wider text-foreground hover:border-accent transition-colors"
         >
-          Next <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          <span>Next<span className="sr-only"> certificate</span></span>
+          <ChevronRight className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
     </div>

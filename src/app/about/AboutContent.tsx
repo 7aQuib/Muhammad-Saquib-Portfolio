@@ -501,7 +501,7 @@ export function AboutContent() {
                       title={social.label}
                       aria-label={social.label}
                     >
-                      {social.icon}
+                      <span aria-hidden="true">{social.icon}</span>
                     </Link>
                   ))}
                 </div>

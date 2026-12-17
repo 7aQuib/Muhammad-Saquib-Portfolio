@@ -691,7 +691,12 @@ export function ProjectProcessModal({ isOpen, onClose, projectId }: ProjectProce
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-8">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="case-study-modal-title"
+        className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-8"
+      >
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -724,7 +729,7 @@ export function ProjectProcessModal({ isOpen, onClose, projectId }: ProjectProce
                 </span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-foreground tracking-tight">
+              <h2 id="case-study-modal-title" className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-foreground tracking-tight">
                 {project.title}{" "}
                 <span className="font-editorial italic font-normal text-foreground/90 block sm:inline">
                   — {project.subtitle}
@@ -734,9 +739,10 @@ export function ProjectProcessModal({ isOpen, onClose, projectId }: ProjectProce
 
             {/* Close Button */}
             <button
+              type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="p-2.5 sm:p-3 rounded-full bg-muted/60 hover:bg-foreground hover:text-background text-foreground transition-all duration-200 border border-border/80 flex-shrink-0 cursor-pointer shadow-sm group"
+              className="p-2.5 sm:p-3 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-muted/60 hover:bg-foreground hover:text-background text-foreground transition-all duration-200 border border-border/80 flex-shrink-0 cursor-pointer shadow-sm group"
             >
               <X className="w-5 h-5 transition-transform group-hover:rotate-90 duration-200" />
             </button>
@@ -956,7 +962,7 @@ export function ProjectProcessModal({ isOpen, onClose, projectId }: ProjectProce
               <a
                 href="#contact"
                 onClick={onClose}
-                className="px-6 py-2.5 rounded-xl bg-accent hover:bg-accent/90 text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
+                className="px-6 py-2.5 min-h-[44px] rounded-xl bg-accent-solid hover:bg-[#a9280a] text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Inquire About A Project</span>
                 <ArrowUpRight className="w-4 h-4" />

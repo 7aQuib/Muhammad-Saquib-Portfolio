@@ -304,7 +304,7 @@ export default async function ServicePage({
                     Book a free 1-on-1 strategy call to discuss your vision and see if we're a good fit.
                   </p>
                   <MagneticButton>
-                    <Link href="mailto:mohammadsaquib693@gmail.com" className="svc-btn !bg-accent !text-accent-foreground w-full">
+                    <Link href="mailto:mohammadsaquib693@gmail.com" className="svc-btn !bg-accent-solid hover:!bg-[#a9280a] !text-white w-full">
                       Schedule a Discovery Call
                     </Link>
                   </MagneticButton>
@@ -342,7 +342,7 @@ export default async function ServicePage({
               </div>
               <div className="col-span-12 md:col-span-4 md:col-start-8 flex md:justify-end">
                 <MagneticButton>
-                  <Link href="mailto:mohammadsaquib693@gmail.com" className="svc-btn !bg-accent !text-accent-foreground">
+                  <Link href="mailto:mohammadsaquib693@gmail.com" className="svc-btn !bg-accent-solid hover:!bg-[#a9280a] !text-white">
                     Schedule a Discovery Call
                   </Link>
                 </MagneticButton>

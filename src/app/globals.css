@@ -6,6 +6,7 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
   --color-accent-purple: var(--accent-purple);
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
@@ -34,11 +35,14 @@
     --background: #F5F5F0;
     --foreground: #141414;
     --muted: #EAEAE5;
-    --muted-foreground: #72726E;
-    --accent: #FF4D24;
-    --accent-purple: #FF4D24;
+    /* #5C5C58 on #F5F5F0 = 6.14:1 WCAG AA */
+    --muted-foreground: #5C5C58;
+    /* #C8320F achieves 4.90:1 on #F5F5F0 and 5.36:1 with white text */
+    --accent: #C8320F;
+    --accent-solid: #C8320F;
+    --accent-purple: #C8320F;
     --accent-foreground: #FFFFFF;
-    --border: rgba(20, 20, 20, 0.08);
+    --border: rgba(20, 20, 20, 0.1);
     --card: #FFFFFF;
     --card-foreground: #141414;
     --sidebar: #FFFFFF;
@@ -48,11 +52,15 @@
     --background: #111110;
     --foreground: #F5F5F0;
     --muted: #1E1E1C;
-    --muted-foreground: #9E9E98;
-    --accent: #FF4D24;
-    --accent-purple: #FF4D24;
+    /* #A3A39D on #111110 = 7.5:1 WCAG AA */
+    --muted-foreground: #A3A39D;
+    /* #FF5C35 achieves 5.79:1 on #181816 cards and 6.3:1 on #111110 bg */
+    --accent: #FF5C35;
+    /* #C8320F guarantees 5.36:1 for white text on solid accent buttons/banners */
+    --accent-solid: #C8320F;
+    --accent-purple: #FF5C35;
     --accent-foreground: #FFFFFF;
-    --border: rgba(245, 245, 240, 0.1);
+    --border: rgba(245, 245, 240, 0.12);
     --card: #181816;
     --card-foreground: #F5F5F0;
     --sidebar: #111110;
@@ -72,7 +80,7 @@
   transform: translateY(-2px);
 }
 
-/* For compatibility with the new layouts that used shadow-soft, I'll alias it to shadow-hard */
+/* For compatibility with the new layouts that used shadow-soft */
 @utility shadow-soft {
   box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
 }
@@ -83,7 +91,7 @@
 }
 
 @utility bg-brand-gradient {
-  background: var(--color-accent);
+  background: var(--color-accent-solid);
 }
 
 @utility text-brand-gradient {
@@ -111,8 +119,26 @@ body {
   border-color: var(--color-border);
 }
 
-html {
-  scroll-behavior: smooth;
+/* Standard semantic cursors for intuitive UX instead of global crosshair */
+a, button, [role="button"], select, [data-cursor] {
+  cursor: pointer;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  cursor: text;
+}
+
+/* Focus-visible outline for keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 /* Custom scrollbar */
@@ -125,21 +151,11 @@ html {
   border-left: 2px solid var(--color-border);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-accent);
+  background: var(--color-accent-solid);
   border: 2px solid var(--color-border);
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-foreground);
-}
-
-/* Apply crosshair cursor globally for a sleek, brutalist feel */
-* {
-  cursor: crosshair;
-}
-
-/* Ensure interactive elements keep the crosshair (or use a pointer if preferred, but crosshair looks very cohesive) */
-button, a, [data-cursor] {
-  cursor: crosshair;
 }
 
 /* GSAP Performance Layer */
@@ -182,7 +198,7 @@ button, a, [data-cursor] {
 }
 
 .svc-btn {
-  @apply px-8 py-4 bg-black text-white text-base font-bold translate-y-1 transition-all rounded-xl inline-block shadow-hard;
+  @apply px-8 py-4 bg-accent-solid text-white text-base font-bold translate-y-1 transition-all rounded-xl inline-block shadow-hard;
 }
 
 .svc-btn:hover {
@@ -219,4 +235,10 @@ button, a, [data-cursor] {
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }

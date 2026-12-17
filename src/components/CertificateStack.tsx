@@ -3,101 +3,156 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence, PanInfo } from "framer-motion";
 import Link from "next/link";
+import { Award, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 
 const certificates = [
-  "certificate.pdf",
-  "certificate_00.pdf",
-  "certificate_02.pdf",
-  "certificate_03.pdf",
-  "certificate_04.pdf",
-  "certificate_05.pdf",
-  "certificate_06.pdf"
+  { file: "certificate.pdf", title: "Graphic Design Specialization", index: "01" },
+  { file: "certificate_00.pdf", title: "Brand Identity & Visual Systems", index: "02" },
+  { file: "certificate_02.pdf", title: "Typography & Layout Architecture", index: "03" },
+  { file: "certificate_03.pdf", title: "Packaging Design & Prepress", index: "04" },
+  { file: "certificate_04.pdf", title: "Adobe Illustrator Mastery", index: "05" },
+  { file: "certificate_05.pdf", title: "Digital & Social Media Creative", index: "06" },
+  { file: "certificate_06.pdf", title: "Creative Direction Foundations", index: "07" },
 ];
 
 export function CertificateStack() {
   const [cards, setCards] = useState(certificates);
   const [exitX, setExitX] = useState(0);
 
-  const handleDragEnd = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+  const cycleNext = () => {
+    setExitX(-300);
+    setCards((prev) => {
+      const next = [...prev];
+      const first = next.shift();
+      if (first) next.push(first);
+      return next;
+    });
+  };
+
+  const cyclePrev = () => {
+    setExitX(300);
+    setCards((prev) => {
+      const next = [...prev];
+      const last = next.pop();
+      if (last) next.unshift(last);
+      return next;
+    });
+  };
+
+  const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     const swipeThreshold = 50;
     if (info.offset.x > swipeThreshold || info.offset.x < -swipeThreshold) {
       setExitX(info.offset.x);
       setCards((prev) => {
         const newCards = [...prev];
         const removed = newCards.shift();
-        if (removed) {
-           newCards.push(removed);
-        }
+        if (removed) newCards.push(removed);
         return newCards;
       });
     }
   };
 
   return (
-    <div className="relative w-full max-w-md aspect-[1.414] mx-auto group">
-      <AnimatePresence initial={false}>
-        {cards.map((cert, index) => {
-          if (index > 2) return null;
+    <div className="w-full max-w-md mx-auto">
+      {/* Lightweight Interactive Card Stack (replaces heavy 7x PDF iframe embeds) */}
+      <div className="relative w-full aspect-[1.414]">
+        <AnimatePresence initial={false}>
+          {cards.map((cert, index) => {
+            if (index > 2) return null;
+            const isTop = index === 0;
 
-          const isTop = index === 0;
+            return (
+              <motion.div
+                key={cert.file}
+                className={`absolute inset-0 rounded-2xl overflow-hidden bg-card border-2 border-border p-6 sm:p-8 flex flex-col justify-between ${
+                  isTop ? "z-30 cursor-grab active:cursor-grabbing shadow-2xl" :
+                  index === 1 ? "z-20 shadow-xl" : "z-10 shadow-lg"
+                }`}
+                initial={{ scale: 0.9, y: 24, opacity: 0 }}
+                animate={{
+                  scale: 1 - index * 0.05,
+                  y: index * 14,
+                  x: isTop ? 0 : index === 1 ? 10 : 20,
+                  rotate: isTop ? 0 : index === 1 ? 3 : 6,
+                  opacity: 1 - index * 0.15,
+                }}
+                exit={{
+                  x: exitX > 0 ? 300 : -300,
+                  opacity: 0,
+                  rotate: exitX > 0 ? 15 : -15,
+                  transition: { duration: 0.25 }
+                }}
+                transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                drag={isTop ? "x" : false}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.7}
+                onDragEnd={isTop ? handleDragEnd : undefined}
+              >
+                <div className="flex items-start justify-between">
+                  <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+                    <Award className="w-6 h-6" aria-hidden="true" />
+                  </div>
+                  <span className="font-mono text-xs font-bold uppercase tracking-widest text-muted-foreground bg-muted px-3 py-1 rounded-full">
+                    {cert.index} / 0{certificates.length}
+                  </span>
+                </div>
 
-          return (
-            <motion.div
-              key={cert}
-              className={`absolute inset-0 rounded-xl overflow-hidden bg-white ring-1 flex flex-col ${
-                isTop ? 'ring-border z-30 cursor-grab active:cursor-grabbing shadow-2xl' : 
-                index === 1 ? 'ring-border/70 z-20 shadow-xl' : 
-                'ring-border/50 z-10 shadow-lg'
-              }`}
-              initial={{ scale: 0.9, y: 30, opacity: 0 }}
-              animate={{
-                scale: 1 - index * 0.05,
-                y: index * 16,
-                x: isTop ? 0 : index === 1 ? 12 : 24,
-                rotate: isTop ? 0 : index === 1 ? 4 : 8,
-                opacity: 1 - index * 0.1,
-              }}
-              exit={{ 
-                x: exitX > 0 ? 300 : -300, 
-                opacity: 0, 
-                rotate: exitX > 0 ? 20 : -20,
-                transition: { duration: 0.3 } 
-              }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              drag={isTop ? "x" : false}
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.7}
-              onDragEnd={isTop ? handleDragEnd : undefined}
-            >
-              {/* Overlay block to ensure drag events are captured instead of the iframe */}
-              <div className="absolute inset-0 z-10"></div>
-              
-              <iframe 
-                src={`/Documents/${cert}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`} 
-                className="w-full h-full border-none bg-white pointer-events-none" 
-              />
-              
-              {!isTop && (
-                <div className="absolute inset-0 bg-background/30 backdrop-blur-[2px] z-10"></div>
-              )}
-              
-              {isTop && (
-                <Link 
-                  href={`/Documents/${cert}`} 
-                  target="_blank" 
-                  className="absolute bottom-4 right-4 z-20 bg-foreground text-background px-4 py-2 rounded-full font-bold text-xs shadow-lg hover:scale-105 transition-transform flex items-center gap-2"
-                  onPointerDown={(e) => e.stopPropagation()} 
-                >
-                  Full PDF <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                </Link>
-              )}
-            </motion.div>
-          );
-        })}
-      </AnimatePresence>
-      <div className="absolute -bottom-14 left-1/2 -translate-x-1/2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground pointer-events-none opacity-50">
-        <svg className="w-3 h-3 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-        Swipe to browse
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-accent font-bold mb-1">
+                    Verified Credential
+                  </p>
+                  <h3 className="font-display font-bold text-xl sm:text-2xl text-foreground leading-tight">
+                    {cert.title}
+                  </h3>
+                  <p className="font-mono text-xs text-muted-foreground mt-1">
+                    Mohammad Saquib Ansari
+                  </p>
+                </div>
+
+                {isTop && (
+                  <div className="pt-4 border-t border-border flex items-center justify-between">
+                    <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider">
+                      PDF Certificate
+                    </span>
+                    <Link
+                      href={`/Documents/${cert.file}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-foreground text-background px-4 py-2 min-h-[40px] rounded-full font-bold text-xs shadow-md hover:scale-105 transition-transform inline-flex items-center gap-2"
+                      onPointerDown={(e) => e.stopPropagation()}
+                    >
+                      <span>View Full PDF</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                )}
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+      </div>
+
+      {/* Accessible Manual Prev/Next Controls */}
+      <div className="mt-10 flex items-center justify-between px-2">
+        <button
+          type="button"
+          onClick={cyclePrev}
+          aria-label="Previous certificate"
+          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full border border-border bg-card text-xs font-mono uppercase tracking-wider text-foreground hover:border-accent transition-colors"
+        >
+          <ChevronLeft className="w-4 h-4" aria-hidden="true" /> Prev
+        </button>
+        <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+          Swipe or click
+        </span>
+        <button
+          type="button"
+          onClick={cycleNext}
+          aria-label="Next certificate"
+          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full border border-border bg-card text-xs font-mono uppercase tracking-wider text-foreground hover:border-accent transition-colors"
+        >
+          Next <ChevronRight className="w-4 h-4" aria-hidden="true" />
+        </button>
       </div>
     </div>
   );

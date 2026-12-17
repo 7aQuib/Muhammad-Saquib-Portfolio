@@ -1,33 +1,47 @@
 import { NextResponse } from 'next/server';
 import Parser from 'rss-parser';
 
+function isSafeHttpsUrl(value: string | undefined): value is string {
+  if (!value) return false;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 export async function GET() {
-  const rssUrl = process.env.NEXT_PUBLIC_BEHANCE_RSS_URL;
-  
-  if (!rssUrl) {
-    // If no RSS feed is provided, return an empty array gracefully
-    return NextResponse.json({ projects: [] });
+  const rssUrl = process.env.BEHANCE_RSS_URL || process.env.NEXT_PUBLIC_BEHANCE_RSS_URL;
+
+  if (!rssUrl || !isSafeHttpsUrl(rssUrl)) {
+    return NextResponse.json(
+      { projects: [] },
+      { headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' } }
+    );
   }
 
   try {
-    const parser = new Parser();
+    const parser = new Parser({ timeout: 5000 });
     const feed = await parser.parseURL(rssUrl);
 
-    // Map RSS items to our project format
-    const projects = feed.items.map((item, index) => {
-      // Try to extract an image from the content if available (RSS.app usually provides this)
+    const projects = feed.items.slice(0, 12).map((item, index) => {
       const imgMatch = item.content?.match(/<img[^>]+src="([^">]+)"/);
-      const imageUrl = imgMatch ? imgMatch[1] : 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop';
-      
+      const candidateImg = imgMatch ? imgMatch[1] : undefined;
+      const imageUrl = isSafeHttpsUrl(candidateImg)
+        ? candidateImg
+        : 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop';
+      const safeLink = isSafeHttpsUrl(item.link) ? item.link : 'https://www.behance.net/ansarisaquib3';
+
       return {
         id: `behance-${index}-${Date.now()}`,
-        title: item.title || 'Behance Project',
+        title: (item.title || 'Behance Project').slice(0, 120),
         category: 'Behance',
         image: imageUrl,
         client: 'Personal / Client',
         year: new Date(item.pubDate || Date.now()).getFullYear().toString(),
-        link: item.link, // Used to link out directly to Behance
-        overview: item.contentSnippet || 'Check out my latest project on Behance.',
+        link: safeLink,
+        overview: (item.contentSnippet || 'Check out my latest project on Behance.').slice(0, 300),
         challenge: 'See full details on Behance.',
         solution: 'See full details on Behance.',
         results: ['Viewed on Behance'],
@@ -35,9 +49,12 @@ export async function GET() {
       };
     });
 
-    return NextResponse.json({ projects });
+    return NextResponse.json(
+      { projects },
+      { headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' } }
+    );
   } catch (error) {
-    console.error('Error fetching Behance RSS:', error);
-    return NextResponse.json({ projects: [], error: 'Failed to fetch Behance projects' }, { status: 500 });
+    console.error('[api/behance] Error fetching Behance RSS:', error);
+    return NextResponse.json({ projects: [] }, { status: 502 });
   }
 }

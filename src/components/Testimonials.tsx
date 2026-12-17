@@ -2,8 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { motion, PanInfo } from "framer-motion";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "@/lib/firebase";
 import { ReviewModal, ReviewData } from "./ReviewModal";
 
 // Static fallback testimonials for Indian Audience (English & Hinglish)
@@ -44,38 +42,19 @@ export function Testimonials() {
   const [testimonials, setTestimonials] = useState(initialTestimonials);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
 
   const fetchReviews = async () => {
     try {
-      // 4-second timeout protection so Firestore fetch never hangs UI
-      const getDocsPromise = getDocs(collection(db, "reviews"));
-      const timeoutPromise = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error("Firestore fetch timeout")), 4000)
-      );
-
-      const snapshot = await Promise.race([getDocsPromise, timeoutPromise]);
-      
-      const dynamicReviews = snapshot.docs
-        .map((doc) => doc.data())
-        .filter((data) => data.status === "approved" || !data.status)
-        .map((data) => ({
-          quote: data.quote,
-          author: data.author,
-          role: data.role || "Client",
-          image: data.image || `https://api.dicebear.com/7.x/notionists/svg?seed=${encodeURIComponent(data.author)}`
-        }));
+      const res = await fetch("/api/reviews");
+      if (!res.ok) return;
+      const data = await res.json();
+      const dynamicReviews = Array.isArray(data?.reviews) ? data.reviews : [];
 
       if (dynamicReviews.length > 0) {
         setTestimonials([...dynamicReviews, ...initialTestimonials]);
-      } else {
-        setTestimonials(initialTestimonials);
       }
     } catch {
-      // Gracefully fall back to initial testimonials
-      setTestimonials(initialTestimonials);
-    } finally {
-      setLoading(false);
+      // Keep static testimonials fallback gracefully
     }
   };
 
@@ -92,7 +71,7 @@ export function Testimonials() {
 
   const duplicatedTestimonials = [...testimonials, ...testimonials];
 
-  const handleDragEnd = (e: any, info: PanInfo) => {
+  const handleDragEnd = (_e: unknown, info: PanInfo) => {
     const swipeThreshold = 50;
     if (info.offset.x < -swipeThreshold || info.offset.x > swipeThreshold) {
       setActiveIndex((prev) => (prev + 1) % testimonials.length);
@@ -102,117 +81,106 @@ export function Testimonials() {
   return (
     <section id="testimonials" className="py-12 md:py-16 bg-background border-y-2 border-border overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
           <div className="text-center md:text-left">
-            <div className="inline-block px-3 py-1 bg-card border-2 border-border shadow-hard rounded-full text-xs font-mono font-bold tracking-widest uppercase mb-3">
-              02 — Client Love
+            <div className="inline-block px-3 py-1 bg-card border-2 border-border shadow-hard rounded-full text-xs font-mono font-bold tracking-widest uppercase mb-3 text-muted-foreground">
+              06 — Client Love
             </div>
             <h2 className="text-4xl font-display text-foreground tracking-tight mb-2 md:mb-4">Don't just take my word for it.</h2>
-            <p className="text-muted-foreground block md:hidden mb-2 animate-pulse">
-              (Swipe to read more)
+            <p className="text-muted-foreground block md:hidden mb-2 text-sm font-mono">
+              (Swipe card to read next review)
             </p>
           </div>
           <div className="text-center md:text-right">
-             <button 
-               onClick={() => setIsModalOpen(true)}
-               className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3 rounded-full font-bold font-mono text-sm tracking-widest uppercase hover:-translate-y-1 hover:shadow-hard transition-all"
-             >
-               Leave a Review
-             </button>
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(true)}
+              className="inline-flex items-center justify-center gap-2 bg-foreground text-background px-6 py-3 min-h-[44px] rounded-full font-bold font-mono text-sm tracking-widest uppercase hover:-translate-y-1 hover:shadow-hard transition-all"
+            >
+              Leave a Review
+            </button>
           </div>
         </div>
 
-        {loading ? (
-           <div className="w-full h-64 flex items-center justify-center text-muted-foreground font-mono">
-             Loading reviews...
-           </div>
-        ) : (
-          <>
-            {/* DESKTOP LAYOUT (Infinite Slider) */}
-            <div className="hidden md:block w-full overflow-hidden py-4 group relative">
-              <div className="absolute top-0 left-0 w-24 h-full bg-gradient-to-r from-background to-transparent z-10 pointer-events-none"></div>
-              <div className="absolute top-0 right-0 w-24 h-full bg-gradient-to-l from-background to-transparent z-10 pointer-events-none"></div>
-              
-              <motion.div
-                className="flex gap-8 w-max"
-                animate={{ x: ["0%", "-50%"] }}
-                transition={{ ease: "linear", duration: Math.max(25, duplicatedTestimonials.length * 4), repeat: Infinity }}
-              >
-                {duplicatedTestimonials.map((t, i) => (
-                  <div key={i} className="w-[450px] shrink-0 bg-card p-8 rounded-2xl border-2 border-border shadow-hard flex flex-col hover:-translate-y-2 transition-transform duration-300">
-                    <div className="text-accent mb-6">
-                      <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M14.017 21L16.417 14.591V3H21V14.591L18.6 21H14.017ZM3 21L5.4 14.591V3H9.983V14.591L7.583 21H3Z" />
-                      </svg>
-                    </div>
-                    <p className="text-lg font-sans text-muted-foreground mb-6 flex-grow leading-relaxed">"{t.quote}"</p>
-                    <div className="flex items-center gap-4 pt-6 border-t-2 border-border border-dashed">
-                      <img src={t.image} alt={t.author} className="w-14 h-14 rounded-full object-cover border-2 border-border grayscale hover:grayscale-0 transition-all duration-500" />
-                      <div>
-                        <h3 className="font-display text-xl text-foreground">{t.author}</h3>
-                        <p className="font-mono text-sm font-bold text-muted-foreground uppercase">{t.role}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
+        {/* DESKTOP LAYOUT (Infinite Slider) */}
+        <div className="hidden md:block w-full overflow-hidden py-4 group relative">
+          <div className="absolute top-0 left-0 w-24 h-full bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+          <div className="absolute top-0 right-0 w-24 h-full bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-            {/* MOBILE LAYOUT (Stacked Swappable Cards) */}
-            <div className="block md:hidden relative h-[380px] w-full max-w-sm mx-auto mt-8">
-              {testimonials.map((t, i) => {
-                let offset = i - activeIndex;
-                if (offset < 0) offset += testimonials.length;
-                const isTop = offset === 0;
-                return (
-                  <motion.div
-                    key={i + "-" + t.author} // Used i to ensure uniqueness if duplicates exist
-                    className="absolute top-0 left-0 w-full h-full bg-card p-6 sm:p-8 rounded-3xl border-2 border-border shadow-2xl flex flex-col"
-                    style={{ 
-                      zIndex: testimonials.length - offset,
-                      cursor: isTop ? "grab" : "auto"
-                    }}
-                    animate={{
-                      y: offset * 24,
-                      scale: 1 - offset * 0.06,
-                      opacity: offset > 2 ? 0 : 1
-                    }}
-                    transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                    drag={isTop ? "x" : false}
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={1}
-                    onDragEnd={isTop ? handleDragEnd : undefined}
-                    whileDrag={{ cursor: "grabbing", scale: 1.02 }}
-                  >
-                    <div className="text-accent mb-4">
-                      <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M14.017 21L16.417 14.591V3H21V14.591L18.6 21H14.017ZM3 21L5.4 14.591V3H9.983V14.591L7.583 21H3Z" />
-                      </svg>
-                    </div>
-                    <p className="text-base sm:text-lg font-sans text-muted-foreground mb-6 flex-grow leading-relaxed">
-                      "{t.quote}"
-                    </p>
-                    <div className="flex items-center gap-4 pt-4 border-t-2 border-border border-dashed mt-auto">
-                      <img src={t.image} alt={t.author} className="w-12 h-12 rounded-full object-cover border-2 border-border bg-background grayscale hover:grayscale-0 transition-all duration-500" />
-                      <div>
-                        <h3 className="font-display text-lg text-foreground truncate">{t.author}</h3>
-                        <p className="font-mono text-xs font-bold text-muted-foreground uppercase truncate">{t.role}</p>
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </>
-        )}
+          <div className="flex gap-8 w-max animate-marquee">
+            {duplicatedTestimonials.map((t, i) => (
+              <div key={i} className="w-[450px] shrink-0 bg-card p-8 rounded-2xl border-2 border-border shadow-hard flex flex-col hover:-translate-y-2 transition-transform duration-300">
+                <div className="text-accent mb-6" aria-hidden="true">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14.017 21L16.417 14.591V3H21V14.591L18.6 21H14.017ZM3 21L5.4 14.591V3H9.983V14.591L7.583 21H3Z" />
+                  </svg>
+                </div>
+                <p className="text-lg font-sans text-muted-foreground mb-6 flex-grow leading-relaxed">"{t.quote}"</p>
+                <div className="flex items-center gap-4 pt-6 border-t-2 border-border border-dashed">
+                  <img src={t.image} alt={t.author} width={56} height={56} loading="lazy" className="w-14 h-14 rounded-full object-cover border-2 border-border" />
+                  <div>
+                    <h3 className="font-display text-xl text-foreground">{t.author}</h3>
+                    <p className="font-mono text-sm font-bold text-muted-foreground uppercase">{t.role}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* MOBILE LAYOUT (Stacked Swappable Cards) */}
+        <div className="block md:hidden relative h-[430px] w-full max-w-sm mx-auto mt-8">
+          {testimonials.map((t, i) => {
+            let offset = i - activeIndex;
+            if (offset < 0) offset += testimonials.length;
+            const isTop = offset === 0;
+            return (
+              <motion.div
+                key={i + "-" + t.author}
+                className="absolute top-0 left-0 w-full h-full bg-card p-6 sm:p-8 rounded-3xl border-2 border-border shadow-2xl flex flex-col"
+                style={{
+                  zIndex: testimonials.length - offset,
+                  cursor: isTop ? "grab" : "auto"
+                }}
+                animate={{
+                  y: offset * 20,
+                  scale: 1 - offset * 0.05,
+                  opacity: offset > 2 ? 0 : 1
+                }}
+                transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                drag={isTop ? "x" : false}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={1}
+                onDragEnd={isTop ? handleDragEnd : undefined}
+                whileDrag={{ cursor: "grabbing", scale: 1.02 }}
+              >
+                <div className="text-accent mb-3 shrink-0" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14.017 21L16.417 14.591V3H21V14.591L18.6 21H14.017ZM3 21L5.4 14.591V3H9.983V14.591L7.583 21H3Z" />
+                  </svg>
+                </div>
+                <p className="text-sm sm:text-base font-sans text-muted-foreground mb-4 flex-grow leading-relaxed overflow-y-auto pr-1">
+                  "{t.quote}"
+                </p>
+                <div className="flex items-center gap-4 pt-4 border-t-2 border-border border-dashed mt-auto shrink-0">
+                  <img src={t.image} alt={t.author} width={48} height={48} loading="lazy" className="w-12 h-12 rounded-full object-cover border-2 border-border bg-background" />
+                  <div className="min-w-0">
+                    <h3 className="font-display text-lg text-foreground truncate">{t.author}</h3>
+                    <p className="font-mono text-xs font-bold text-muted-foreground uppercase truncate">{t.role}</p>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
 
       </div>
-      
-      <ReviewModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
-        onSuccess={handleReviewSuccess} 
+
+      <ReviewModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSuccess={handleReviewSuccess}
       />
     </section>
   );

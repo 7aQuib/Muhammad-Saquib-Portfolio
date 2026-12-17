@@ -256,7 +256,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <MagneticButton>
                   <Link 
                     href="mailto:mohammadsaquib693@gmail.com"
-                    className="bg-accent text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider shadow-hard transition-all whitespace-nowrap inline-block text-center w-full font-mono text-xs hover:-translate-y-0.5"
+                    className="bg-accent-solid hover:bg-[#a9280a] text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider shadow-hard transition-all whitespace-nowrap inline-block text-center w-full font-mono text-xs hover:-translate-y-0.5"
                   >
                     Start a Similar Project
                   </Link>

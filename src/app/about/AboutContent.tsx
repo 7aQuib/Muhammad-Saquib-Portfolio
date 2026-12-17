@@ -342,8 +342,10 @@ export function AboutContent() {
                     <Link
                       href={social.link || '#'}
                       target={social.link ? '_blank' : undefined}
+                      rel={social.link ? 'noopener noreferrer' : undefined}
                       className={`flex items-center justify-center w-12 h-12 rounded-full bg-background border border-border font-display font-bold text-lg transition-all duration-300 ${social.color}`}
                       title={social.label}
+                      aria-label={social.label}
                     >
                       {social.icon}
                     </Link>

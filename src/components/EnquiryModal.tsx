@@ -8,9 +8,10 @@ import { sendEnquiry } from "@/app/actions/contact";
 interface EnquiryModalProps {
   isOpen: boolean;
   onClose: () => void;
+  defaultProject?: string;
 }
 
-export function EnquiryModal({ isOpen, onClose }: EnquiryModalProps) {
+export function EnquiryModal({ isOpen, onClose, defaultProject = "" }: EnquiryModalProps) {
   const [isPending, startTransition] = useTransition();
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -152,10 +153,11 @@ export function EnquiryModal({ isOpen, onClose }: EnquiryModalProps) {
                   Project Type
                 </label>
                 <select
+                  key={defaultProject}
                   id="modal-enquiry-project"
                   name="project"
                   required
-                  defaultValue=""
+                  defaultValue={defaultProject}
                   className="w-full px-4 py-3 bg-background border-2 border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-accent appearance-none cursor-pointer"
                 >
                   <option value="" disabled>Select a service...</option>

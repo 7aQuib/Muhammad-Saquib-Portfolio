@@ -490,18 +490,19 @@ export function AboutContent() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-3">
+                <div className="flex flex-wrap justify-center gap-2.5">
                   {SOCIAL_LINKS.map((social) => (
                     <Link
                       key={social.label}
                       href={social.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`flex items-center justify-center w-12 h-12 rounded-full bg-background border border-border font-display font-bold text-base transition-all duration-300 hover:-translate-y-0.5 ${social.color}`}
-                      title={social.label}
-                      aria-label={social.label}
+                      className={`inline-flex items-center gap-2 px-4 min-h-[44px] rounded-full bg-background border border-border font-mono text-xs font-bold uppercase tracking-wider text-foreground transition-all duration-300 hover:-translate-y-0.5 ${social.color}`}
                     >
-                      <span aria-hidden="true">{social.icon}</span>
+                      <span aria-hidden="true" className="opacity-70">
+                        {social.icon}
+                      </span>
+                      <span>{social.label}</span>
                     </Link>
                   ))}
                 </div>

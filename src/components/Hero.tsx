@@ -144,7 +144,7 @@ export function Hero() {
               alt="Mohammad Saquib — Senior Brand & Packaging Designer"
               priority
               sizes="(max-width: 768px) 820px, 1080px"
-              className="relative z-[1] h-[clamp(350px,49svh,440px)] md:h-[clamp(440px,56svh,590px)] w-auto max-w-none drop-shadow-[0_28px_38px_rgba(14,14,13,0.18)] dark:drop-shadow-[0_28px_38px_rgba(0,0,0,0.55)]"
+              className="relative z-[1] h-[clamp(350px,49svh,440px)] md:h-[clamp(440px,56svh,590px)] w-auto max-w-none drop-shadow-[0_28px_38px_rgba(14,14,13,0.22)]"
             />
             <span
               aria-hidden="true"
@@ -170,7 +170,7 @@ export function Hero() {
                   <span className="w-1.5 h-1.5 rounded-full bg-accent-solid" aria-hidden="true" />
                   Status
                 </span>
-                <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 font-bold text-[#14532D] dark:bg-[#14532D]/70 dark:text-[#BBF7D0]">
+                <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 font-bold text-[#14532D]">
                   Available
                 </span>
               </div>
@@ -193,23 +193,23 @@ export function Hero() {
               </div>
             </div>
 
-            <div className="w-fit flex items-center gap-3 rounded-full bg-[#141414] text-[#F5F5F0] dark:bg-card dark:border dark:border-border py-2 pl-2 pr-3 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]">
+            <div className="w-fit flex items-center gap-3 rounded-full bg-[#141414] text-[#F5F5F0] border border-white/15 py-2 pl-2 pr-3 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]">
               <span className="relative flex-shrink-0">
                 <Image
                   src={avatarImg}
                   alt="Mohammad Saquib avatar"
                   width={40}
                   height={40}
-                  className="w-10 h-10 rounded-full object-cover object-top bg-card"
+                  className="w-10 h-10 rounded-full object-cover object-top bg-[#222220]"
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#141414] dark:border-card bg-[#2FBF55]"
+                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#141414] bg-[#2FBF55]"
                 />
               </span>
               <div className="leading-tight pr-1">
-                <p className="text-[13px] font-semibold">Mohammad Saquib</p>
-                <p className="font-mono text-[10px] text-[#F5F5F0]/75 dark:text-muted-foreground">
+                <p className="text-[13px] font-semibold text-[#F5F5F0]">Mohammad Saquib</p>
+                <p className="font-mono text-[10px] text-[#B8B8B2]">
                   brand &amp; packaging
                 </p>
               </div>
@@ -226,23 +226,23 @@ export function Hero() {
 
           {/* Tablet-Only Identity Pill Fallback (md..lg) */}
           <div className="pointer-events-auto absolute left-0 bottom-5 z-[2] hidden md:block lg:hidden">
-            <div className="flex items-center gap-3 rounded-full bg-[#141414] text-[#F5F5F0] dark:bg-card dark:border dark:border-border py-2 pl-2 pr-3 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]">
+            <div className="flex items-center gap-3 rounded-full bg-[#141414] text-[#F5F5F0] border border-white/15 py-2 pl-2 pr-3 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]">
               <span className="relative flex-shrink-0">
                 <Image
                   src={avatarImg}
                   alt=""
                   width={40}
                   height={40}
-                  className="w-10 h-10 rounded-full object-cover object-top bg-card"
+                  className="w-10 h-10 rounded-full object-cover object-top bg-[#222220]"
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#141414] dark:border-card bg-[#2FBF55]"
+                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#141414] bg-[#2FBF55]"
                 />
               </span>
               <div className="leading-tight pr-1">
-                <p className="text-[13px] font-semibold">Mohammad Saquib</p>
-                <p className="font-mono text-[10px] text-[#F5F5F0]/75 dark:text-muted-foreground">
+                <p className="text-[13px] font-semibold text-[#F5F5F0]">Mohammad Saquib</p>
+                <p className="font-mono text-[10px] text-[#B8B8B2]">
                   brand &amp; packaging
                 </p>
               </div>
@@ -259,15 +259,15 @@ export function Hero() {
 
           {/* Right Column Floating Stack: Tools Dark Card + Circular Stamp (Desktop >= lg) */}
           <div className="pointer-events-auto absolute right-0 top-[13%] bottom-5 z-[2] hidden w-[225px] lg:flex flex-col items-end justify-between gap-3">
-            <div className="w-full overflow-hidden rounded-[20px] bg-[#141414]/95 text-[#F5F5F0] dark:bg-card/95 border border-white/10 dark:border-border shadow-[0_18px_40px_-20px_rgba(0,0,0,0.45)] backdrop-blur-md">
-              <p className="px-4 pb-1.5 pt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F5F5F0]/75 dark:text-muted-foreground">
+            <div className="w-full overflow-hidden rounded-[20px] bg-[#141414]/95 text-[#F5F5F0] border border-white/15 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.45)] backdrop-blur-md">
+              <p className="px-4 pb-1.5 pt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#B8B8B2]">
                 Tools
               </p>
               <ul className="text-[13px]">
                 {HERO_TOOLS.map((tool) => (
                   <li
                     key={tool.code}
-                    className="flex items-center gap-3 border-t border-white/10 dark:border-border/70 px-4 py-1.5"
+                    className="flex items-center gap-3 border-t border-white/10 px-4 py-1.5"
                   >
                     <span
                       aria-hidden="true"
@@ -275,13 +275,13 @@ export function Hero() {
                     >
                       {tool.code}
                     </span>
-                    <span className="font-medium text-[#F5F5F0] dark:text-foreground">
+                    <span className="font-medium text-[#F5F5F0]">
                       {tool.name}
                     </span>
                   </li>
                 ))}
               </ul>
-              <p className="border-t border-white/10 dark:border-border/70 px-4 py-2 text-[11px] text-[#F5F5F0]/75 dark:text-muted-foreground">
+              <p className="border-t border-white/10 px-4 py-2 text-[11px] text-[#B8B8B2]">
                 <span className="text-[#FF5C35] font-bold" aria-hidden="true">* </span>
                 CorelDraw &amp; Lightroom included
               </p>

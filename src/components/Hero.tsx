@@ -162,9 +162,9 @@ export function Hero() {
             </p>
           </div>
 
-          {/* Left Floating Status & Bio Glass Card (Desktop >= lg) */}
-          <div className="pointer-events-auto absolute left-0 top-[20%] z-[2] hidden w-[290px] lg:block">
-            <div className="rounded-[20px] border border-border/80 bg-card/85 p-5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.28)] backdrop-blur-md">
+          {/* Left Column Floating Stack: Status Card + Identity Pill (Desktop >= lg) */}
+          <div className="pointer-events-auto absolute left-0 top-[13%] bottom-5 z-[2] hidden w-[285px] lg:flex flex-col justify-between gap-3">
+            <div className="rounded-[20px] border border-border bg-card/90 p-4 xl:p-5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.28)] backdrop-blur-md">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent-solid" aria-hidden="true" />
@@ -175,14 +175,14 @@ export function Hero() {
                 </span>
               </div>
 
-              <p className="mt-2.5 font-display text-[15px] font-bold text-foreground">
+              <p className="mt-2 font-display text-[15px] font-bold text-foreground">
                 Designer. Crafter. Visual storyteller.
               </p>
               <p className="mt-1.5 text-[13px] leading-snug text-muted-foreground">
                 Turning ambitious ideas into distinctive visual identities, shelf-ready packaging, and campaign creatives.
               </p>
 
-              <div className="mt-3.5 border-t border-border/80 pt-2.5 text-center">
+              <div className="mt-3 border-t border-border/80 pt-2.5 text-center">
                 <a
                   href="#contact"
                   className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-accent hover:underline"
@@ -192,11 +192,8 @@ export function Hero() {
                 </a>
               </div>
             </div>
-          </div>
 
-          {/* Bottom-Left Signature Identity Pill (Tablet & Desktop >= md) */}
-          <div className="pointer-events-auto absolute left-0 xl:left-[2%] top-[68%] z-[2] hidden md:block">
-            <div className="flex items-center gap-3 rounded-full bg-[#141414] text-[#F5F5F0] dark:bg-card dark:border dark:border-border py-2 pl-2 pr-3 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]">
+            <div className="w-fit flex items-center gap-3 rounded-full bg-[#141414] text-[#F5F5F0] dark:bg-card dark:border dark:border-border py-2 pl-2 pr-3 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]">
               <span className="relative flex-shrink-0">
                 <Image
                   src={avatarImg}
@@ -207,7 +204,7 @@ export function Hero() {
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#141414] bg-[#2FBF55]"
+                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#141414] dark:border-card bg-[#2FBF55]"
                 />
               </span>
               <div className="leading-tight pr-1">
@@ -227,17 +224,50 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Floating Tools Dark Card (Desktop >= lg) */}
-          <div className="pointer-events-auto absolute right-0 top-[20%] z-[2] hidden w-[225px] lg:block">
-            <div className="overflow-hidden rounded-[20px] bg-[#141414]/95 text-[#F5F5F0] dark:bg-card/95 border border-white/10 dark:border-border shadow-[0_18px_40px_-20px_rgba(0,0,0,0.45)] backdrop-blur-md">
-              <p className="px-4 pb-2 pt-3.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F5F5F0]/75 dark:text-muted-foreground">
+          {/* Tablet-Only Identity Pill Fallback (md..lg) */}
+          <div className="pointer-events-auto absolute left-0 bottom-5 z-[2] hidden md:block lg:hidden">
+            <div className="flex items-center gap-3 rounded-full bg-[#141414] text-[#F5F5F0] dark:bg-card dark:border dark:border-border py-2 pl-2 pr-3 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]">
+              <span className="relative flex-shrink-0">
+                <Image
+                  src={avatarImg}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="w-10 h-10 rounded-full object-cover object-top bg-card"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#141414] dark:border-card bg-[#2FBF55]"
+                />
+              </span>
+              <div className="leading-tight pr-1">
+                <p className="text-[13px] font-semibold">Mohammad Saquib</p>
+                <p className="font-mono text-[10px] text-[#F5F5F0]/75 dark:text-muted-foreground">
+                  brand &amp; packaging
+                </p>
+              </div>
+              <a
+                href="mailto:mohammadsaquib693@gmail.com"
+                title="Drop a hello: mohammadsaquib693@gmail.com"
+                className="ml-1 grid w-9 h-9 place-items-center rounded-full bg-white/15 hover:bg-accent-solid text-white transition-colors"
+              >
+                <span className="sr-only">Email Mohammad Saquib</span>
+                <Mail className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column Floating Stack: Tools Dark Card + Circular Stamp (Desktop >= lg) */}
+          <div className="pointer-events-auto absolute right-0 top-[13%] bottom-5 z-[2] hidden w-[225px] lg:flex flex-col items-end justify-between gap-3">
+            <div className="w-full overflow-hidden rounded-[20px] bg-[#141414]/95 text-[#F5F5F0] dark:bg-card/95 border border-white/10 dark:border-border shadow-[0_18px_40px_-20px_rgba(0,0,0,0.45)] backdrop-blur-md">
+              <p className="px-4 pb-1.5 pt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F5F5F0]/75 dark:text-muted-foreground">
                 Tools
               </p>
               <ul className="text-[13px]">
                 {HERO_TOOLS.map((tool) => (
                   <li
                     key={tool.code}
-                    className="flex items-center gap-3 border-t border-white/10 dark:border-border/70 px-4 py-2"
+                    className="flex items-center gap-3 border-t border-white/10 dark:border-border/70 px-4 py-1.5"
                   >
                     <span
                       aria-hidden="true"
@@ -251,18 +281,15 @@ export function Hero() {
                   </li>
                 ))}
               </ul>
-              <p className="border-t border-white/10 dark:border-border/70 px-4 py-2.5 text-[11px] text-[#F5F5F0]/75 dark:text-muted-foreground">
+              <p className="border-t border-white/10 dark:border-border/70 px-4 py-2 text-[11px] text-[#F5F5F0]/75 dark:text-muted-foreground">
                 <span className="text-[#FF5C35] font-bold" aria-hidden="true">* </span>
                 CorelDraw &amp; Lightroom included
               </p>
             </div>
-          </div>
 
-          {/* Bottom-Right Spinning Circular CTA Stamp (Desktop >= lg) */}
-          <div className="pointer-events-auto absolute right-[4%] xl:right-[6%] top-[69%] z-[2] hidden lg:block [@media(max-height:740px)]:hidden">
             <a
               href="#projects"
-              className="group relative grid w-[124px] h-[124px] place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="group relative grid w-[112px] h-[112px] place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(max-height:740px)]:hidden"
             >
               <svg
                 aria-hidden="true"
@@ -277,16 +304,14 @@ export function Hero() {
                 </defs>
                 <text
                   className="fill-current font-mono"
-                  textLength="232"
-                  lengthAdjust="spacing"
-                  style={{ fontSize: "7.8px" }}
+                  style={{ fontSize: "7.1px", letterSpacing: "0.14em" }}
                 >
                   <textPath href="#hero-stamp-circle">
                     OPEN TO WORK · LET&apos;S CREATE ·{" "}
                   </textPath>
                 </text>
               </svg>
-              <span className="grid w-12 h-12 place-items-center rounded-full bg-foreground text-lg text-background transition-colors duration-300 group-hover:bg-accent-solid group-hover:text-white shadow-md">
+              <span className="grid w-11 h-11 place-items-center rounded-full bg-foreground text-base text-background transition-colors duration-300 group-hover:bg-accent-solid group-hover:text-white shadow-md">
                 <span aria-hidden="true">↓</span>
                 <span className="sr-only">Explore selected work</span>
               </span>

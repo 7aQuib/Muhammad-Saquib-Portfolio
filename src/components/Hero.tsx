@@ -104,12 +104,12 @@ export function Hero() {
       </Container>
 
       {/* Layered Portrait + Orbital Ring + Floating Editorial Cards */}
-      <Container className="relative z-10 -mt-[7vw] sm:-mt-[6vw] md:-mt-[5.5vw] lg:-mt-[76px]">
-        <div className="relative mx-auto flex justify-center">
+      <Container className="relative z-10 -mt-[6.5vw] sm:-mt-[5.5vw] md:-mt-[4.5vw] lg:-mt-[62px]">
+        <div className="relative mx-auto flex justify-center items-end md:min-h-[450px] lg:min-h-[490px] pt-2">
           {/* Concentric Orbital SVG Ring + Revolving Vermilion Satellite */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[6%] aspect-square w-[min(84vw,520px)] -translate-x-1/2"
+            className="pointer-events-none absolute left-1/2 top-[4%] aspect-square w-[min(86vw,500px)] -translate-x-1/2"
           >
             <svg viewBox="0 0 100 100" className="w-full h-full overflow-visible text-foreground">
               <circle
@@ -137,33 +137,29 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Transparent Cutout Portrait Centered Over Letterforms */}
-          <div className="pointer-events-none select-none relative z-[1] flex justify-center w-full overflow-visible">
+          {/* Transparent Cutout Portrait Resting Flush Against Bottom Rule */}
+          <div className="pointer-events-none select-none relative z-[1] flex justify-center w-[min(78vw,320px)] sm:w-[355px] md:w-[410px] lg:w-[445px]">
             <Image
               src={heroImg}
               alt="Mohammad Saquib — Senior Brand & Packaging Designer"
               priority
-              sizes="(max-width: 768px) 820px, 1080px"
-              className="relative z-[1] h-[clamp(350px,49svh,440px)] md:h-[clamp(440px,56svh,590px)] w-auto max-w-none drop-shadow-[0_28px_38px_rgba(14,14,13,0.22)]"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[2%] w-[min(65vw,320px)] h-6 rounded-[50%] bg-foreground/20 blur-xl"
+              sizes="(max-width: 768px) 80vw, 460px"
+              className="relative z-[1] block h-auto w-full drop-shadow-[0_24px_32px_rgba(14,14,13,0.18)]"
             />
           </div>
 
           {/* Floating "that's me" Sticker Callout */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-[calc(50%+72px)] top-[8%] z-[3] hidden lg:block"
+            className="pointer-events-none absolute left-[calc(50%+125px)] top-[9%] z-[3] hidden lg:block"
           >
-            <p className="ml-8 inline-block -rotate-6 rounded-full bg-card/95 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-foreground border border-border shadow-md">
+            <p className="inline-block -rotate-6 rounded-full bg-card/95 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-foreground border border-border shadow-md">
               that&apos;s me <span className="text-accent font-bold">✦</span>
             </p>
           </div>
 
           {/* Left Column Floating Stack: Status Card + Identity Pill (Desktop >= lg) */}
-          <div className="pointer-events-auto absolute left-0 top-[13%] bottom-5 z-[2] hidden w-[285px] lg:flex flex-col justify-between gap-3">
+          <div className="pointer-events-auto absolute left-0 top-[8%] bottom-5 z-[2] hidden w-[285px] lg:flex flex-col justify-between gap-3">
             <div className="rounded-[20px] border border-border bg-card/90 p-4 xl:p-5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.28)] backdrop-blur-md">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
@@ -258,7 +254,7 @@ export function Hero() {
           </div>
 
           {/* Right Column Floating Stack: Tools Dark Card + Circular Stamp (Desktop >= lg) */}
-          <div className="pointer-events-auto absolute right-0 top-[13%] bottom-5 z-[2] hidden w-[225px] lg:flex flex-col items-end justify-between gap-3">
+          <div className="pointer-events-auto absolute right-0 top-[8%] bottom-5 z-[2] hidden w-[225px] lg:flex flex-col items-end justify-between gap-3">
             <div className="w-full overflow-hidden rounded-[20px] bg-[#141414]/95 text-[#F5F5F0] border border-white/15 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.45)] backdrop-blur-md">
               <p className="px-4 pb-1.5 pt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#B8B8B2]">
                 Tools

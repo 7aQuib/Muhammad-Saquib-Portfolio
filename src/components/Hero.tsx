@@ -1,143 +1,343 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import { Mail } from "lucide-react";
 import Container from "@/components/ui/Container";
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
-import { MagneticButton } from "@/components/ui/MagneticButton";
-import heroImg from "@/Assets/Images/hero-page-banner.png";
+import heroImg from "@/Assets/Images/muhammad-saquib-graphic-designer-2027.png";
+import avatarImg from "@/Assets/Images/Muhammad Saquib Ansari.png";
+
+const DISPLAY_LETTERS = ["D", "E", "S", "I", "G", "N", "E", "R"];
+
+const SPECIALTIES = [
+  "brand identities",
+  "packaging systems",
+  "social creatives",
+  "ads campaigns",
+];
+
+const HERO_TOOLS = [
+  {
+    code: "Ai",
+    name: "Illustrator",
+    badgeClass: "bg-[#330000] text-[#FF9A00] ring-[#FF9A00]/60",
+  },
+  {
+    code: "Ps",
+    name: "Photoshop",
+    badgeClass: "bg-[#001E36] text-[#31A8FF] ring-[#31A8FF]/60",
+  },
+  {
+    code: "Fg",
+    name: "Figma",
+    badgeClass: "bg-[#1E1E1E] text-[#FF7262] ring-[#FF7262]/60",
+  },
+  {
+    code: "Ae",
+    name: "After Effects",
+    badgeClass: "bg-[#00005B] text-[#9999FF] ring-[#9999FF]/60",
+  },
+  {
+    code: "Pr",
+    name: "Premiere Pro",
+    badgeClass: "bg-[#2A0038] text-[#EA77FF] ring-[#EA77FF]/60",
+  },
+];
 
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [enableParallax, setEnableParallax] = useState(false);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const springConfig = { damping: 25, stiffness: 100, mass: 0.5 };
-  const smoothMouseX = useSpring(mouseX, springConfig);
-  const smoothMouseY = useSpring(mouseY, springConfig);
+  const [specialtyIdx, setSpecialtyIdx] = useState(0);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (finePointer && !reducedMotion) {
-      setEnableParallax(true);
-    }
+    const id = window.setInterval(() => {
+      setSpecialtyIdx((prev) => (prev + 1) % SPECIALTIES.length);
+    }, 2800);
+    return () => window.clearInterval(id);
   }, []);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!enableParallax || !sectionRef.current) return;
-    const { clientX, clientY } = e;
-    const { width, height, left, top } = sectionRef.current.getBoundingClientRect();
-
-    const xPct = (clientX - left - width / 2) / (width / 2);
-    const yPct = (clientY - top - height / 2) / (height / 2);
-
-    mouseX.set(xPct * -10);
-    mouseY.set(yPct * -10);
-  };
 
   return (
     <section
-      ref={sectionRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => { mouseX.set(0); mouseY.set(0); }}
-      className="relative bg-background overflow-hidden flex items-center pt-28 md:pt-32 pb-10 md:pb-14"
+      id="top"
+      className="relative bg-background text-foreground overflow-x-clip pt-24 md:pt-28"
     >
-      {/* Subtle ambient background glow */}
-      <div className="absolute top-1/4 right-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none -z-10" />
+      {/* Subtle architectural poster grid lines */}
+      <div
+        aria-hidden="true"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+        }}
+        className="pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_60%,transparent_100%)]"
+      />
 
-      <Container className="relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      {/* Top Statement Header */}
+      <Container className="relative z-10">
+        <div className="flex flex-col items-center text-center">
+          <p className="font-display text-xs sm:text-xl md:text-2xl font-light uppercase tracking-[0.35em] sm:tracking-[0.42em] text-muted-foreground mb-1">
+            Brand &amp; Packaging
+          </p>
 
-          {/* Left Column - Typography & CTAs (7 cols) — renders immediately for fast LCP */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-muted-foreground mb-4 max-w-lg border-b border-border pb-2.5">
-              <span>INDEPENDENT DESIGN DIRECTOR</span>
-              <span className="text-accent font-bold">AVAILABLE FOR PROJECTS</span>
-            </div>
+          <h1 className="sr-only">
+            Mohammad Saquib — Senior Brand &amp; Packaging Designer
+          </h1>
 
-            <p className="font-editorial text-2xl md:text-3xl text-muted-foreground italic mb-2 tracking-normal lowercase">
-              a little structure, a lot of soul.
-            </p>
-
-            <h1 className="text-[12vw] sm:text-[4.5rem] md:text-[5.5rem] lg:text-[6.2rem] xl:text-[6.8rem] font-display font-bold text-foreground tracking-tight leading-[0.88] uppercase relative">
-              <span className="block">Muhammad</span>
-              <span className="flex items-baseline gap-2">
-                <span className="font-editorial italic font-normal text-foreground normal-case tracking-normal">
-                  Saquib
-                </span>
-                <span className="text-accent">.</span>
-              </span>
-            </h1>
-
-            <p className="mt-4 md:mt-5 text-base sm:text-lg md:text-xl text-muted-foreground font-sans font-light max-w-xl leading-relaxed">
-              Senior Brand & Packaging Designer. Turning ambitious ideas into distinctive, market-leading visual identities.
-            </p>
-
-            {/* CTAs */}
-            <div className="mt-6 md:mt-8 flex flex-wrap items-center gap-4 sm:gap-6">
-              <MagneticButton>
-                <a
-                  href="#projects"
-                  className="bg-accent-solid hover:bg-[#a9280a] text-white px-8 py-3.5 min-h-[48px] rounded-xl font-bold uppercase tracking-wider shadow-lg hover:-translate-y-0.5 transition-all whitespace-nowrap inline-flex items-center gap-3 text-sm"
+          {/* Giant Interactive Poster Typography */}
+          <div
+            aria-hidden="true"
+            className="flex justify-center overflow-hidden font-display font-bold leading-[0.84] tracking-[-0.03em] text-foreground select-none"
+          >
+            <div
+              className="flex"
+              style={{ fontSize: "clamp(3.35rem, 15vw, 13.75rem)" }}
+            >
+              {DISPLAY_LETTERS.map((letter, idx) => (
+                <span
+                  key={`${letter}-${idx}`}
+                  className="inline-block origin-bottom-left cursor-default transition-[color,translate] duration-300 ease-out hover:-translate-y-[0.06em] hover:text-accent"
                 >
-                  <span>Explore My Work</span>
+                  {letter}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Container>
+
+      {/* Layered Portrait + Orbital Ring + Floating Editorial Cards */}
+      <Container className="relative z-10 -mt-[7vw] sm:-mt-[6vw] md:-mt-[5.5vw] lg:-mt-[76px]">
+        <div className="relative mx-auto flex justify-center">
+          {/* Concentric Orbital SVG Ring + Revolving Vermilion Satellite */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-[6%] aspect-square w-[min(84vw,520px)] -translate-x-1/2"
+          >
+            <svg viewBox="0 0 100 100" className="w-full h-full overflow-visible text-foreground">
+              <circle
+                cx="50"
+                cy="50"
+                r="49.5"
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity="0.16"
+                strokeWidth="0.25"
+              />
+              <circle
+                cx="50"
+                cy="50"
+                r="40"
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity="0.13"
+                strokeWidth="0.22"
+                strokeDasharray="0.7 1.5"
+              />
+            </svg>
+            <div className="absolute inset-0 animate-spin [animation-duration:18s] motion-reduce:animate-none">
+              <span className="absolute left-1/2 top-0 w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-solid shadow-[0_0_0_4px_rgba(200,50,15,0.18)]" />
+            </div>
+          </div>
+
+          {/* Transparent Cutout Portrait Centered Over Letterforms */}
+          <div className="pointer-events-none select-none relative z-[1] flex justify-center w-full overflow-visible">
+            <Image
+              src={heroImg}
+              alt="Mohammad Saquib — Senior Brand & Packaging Designer"
+              priority
+              sizes="(max-width: 768px) 820px, 1080px"
+              className="relative z-[1] h-[clamp(350px,49svh,440px)] md:h-[clamp(440px,56svh,590px)] w-auto max-w-none drop-shadow-[0_28px_38px_rgba(14,14,13,0.18)] dark:drop-shadow-[0_28px_38px_rgba(0,0,0,0.55)]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[2%] w-[min(65vw,320px)] h-6 rounded-[50%] bg-foreground/20 blur-xl"
+            />
+          </div>
+
+          {/* Floating "that's me" Sticker Callout */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[calc(50%+72px)] top-[8%] z-[3] hidden lg:block"
+          >
+            <p className="ml-8 inline-block -rotate-6 rounded-full bg-card/95 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-foreground border border-border shadow-md">
+              that&apos;s me <span className="text-accent font-bold">✦</span>
+            </p>
+          </div>
+
+          {/* Left Floating Status & Bio Glass Card (Desktop >= lg) */}
+          <div className="pointer-events-auto absolute left-0 top-[20%] z-[2] hidden w-[290px] lg:block">
+            <div className="rounded-[20px] border border-border/80 bg-card/85 p-5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.28)] backdrop-blur-md">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent-solid" aria-hidden="true" />
+                  Status
+                </span>
+                <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 font-bold text-[#14532D] dark:bg-[#14532D]/70 dark:text-[#BBF7D0]">
+                  Available
+                </span>
+              </div>
+
+              <p className="mt-2.5 font-display text-[15px] font-bold text-foreground">
+                Designer. Crafter. Visual storyteller.
+              </p>
+              <p className="mt-1.5 text-[13px] leading-snug text-muted-foreground">
+                Turning ambitious ideas into distinctive visual identities, shelf-ready packaging, and campaign creatives.
+              </p>
+
+              <div className="mt-3.5 border-t border-border/80 pt-2.5 text-center">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-accent hover:underline"
+                >
+                  <span>Let&apos;s collaborate</span>
                   <span aria-hidden="true">→</span>
                 </a>
-              </MagneticButton>
-
-              <a
-                href="#contact"
-                className="font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-2 py-2.5 px-2 min-h-[44px]"
-              >
-                <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
-                <span>Let's collaborate</span>
-              </a>
+              </div>
             </div>
+          </div>
 
-            {/* Direct Email Line */}
-            <div className="mt-6 pt-4 border-t border-border/60 flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-mono text-muted-foreground uppercase tracking-wider">
-              <span>Drop a hello:</span>
+          {/* Bottom-Left Signature Identity Pill (Tablet & Desktop >= md) */}
+          <div className="pointer-events-auto absolute left-0 xl:left-[2%] top-[68%] z-[2] hidden md:block">
+            <div className="flex items-center gap-3 rounded-full bg-[#141414] text-[#F5F5F0] dark:bg-card dark:border dark:border-border py-2 pl-2 pr-3 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]">
+              <span className="relative flex-shrink-0">
+                <Image
+                  src={avatarImg}
+                  alt="Mohammad Saquib avatar"
+                  width={40}
+                  height={40}
+                  className="w-10 h-10 rounded-full object-cover object-top bg-card"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#141414] bg-[#2FBF55]"
+                />
+              </span>
+              <div className="leading-tight pr-1">
+                <p className="text-[13px] font-semibold">Mohammad Saquib</p>
+                <p className="font-mono text-[10px] text-[#F5F5F0]/75 dark:text-muted-foreground">
+                  brand &amp; packaging
+                </p>
+              </div>
               <a
                 href="mailto:mohammadsaquib693@gmail.com"
-                className="text-foreground hover:text-accent transition-colors font-medium lowercase tracking-normal py-2 inline-flex items-center min-h-[40px]"
+                title="Drop a hello: mohammadsaquib693@gmail.com"
+                className="ml-1 grid w-9 h-9 place-items-center rounded-full bg-white/15 hover:bg-accent-solid text-white transition-colors"
               >
-                mohammadsaquib693@gmail.com
+                <span className="sr-only">Email Mohammad Saquib</span>
+                <Mail className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* Right Column - Hero Portrait on Right Side (5 cols) */}
-          <div className="lg:col-span-5 flex items-center justify-center lg:justify-end">
-            <motion.div
-              className="relative w-full max-w-xs sm:max-w-sm lg:max-w-none"
-              style={enableParallax ? { x: smoothMouseX, y: smoothMouseY } : undefined}
-            >
-              {/* Soft atmospheric ambient glow */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-accent/15 via-accent/5 to-transparent rounded-3xl blur-2xl -z-10 transform scale-95" />
-
-              <div className="relative aspect-[2/3] w-full max-h-[480px] lg:max-h-[540px] rounded-3xl overflow-hidden bg-gradient-to-b from-card/90 via-muted/30 to-card/90 border border-border shadow-[0_20px_50px_rgba(0,0,0,0.06)] flex items-end justify-center p-2">
-                <Image
-                  src={heroImg}
-                  alt="Muhammad Saquib - Senior Brand & Packaging Designer"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-contain object-bottom transition-transform duration-700 hover:scale-[1.02]"
-                  priority
-                  placeholder="blur"
-                />
-
-                {/* Corner sticker badge with accessible contrast */}
-                <div className="absolute bottom-5 right-5 z-20 bg-accent-solid text-white px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider rounded-xl shadow-xl -rotate-6 border border-white/20 select-none">
-                  HANDCRAFTED STORIES ✦
-                </div>
-              </div>
-            </motion.div>
+          {/* Right Floating Tools Dark Card (Desktop >= lg) */}
+          <div className="pointer-events-auto absolute right-0 top-[20%] z-[2] hidden w-[225px] lg:block">
+            <div className="overflow-hidden rounded-[20px] bg-[#141414]/95 text-[#F5F5F0] dark:bg-card/95 border border-white/10 dark:border-border shadow-[0_18px_40px_-20px_rgba(0,0,0,0.45)] backdrop-blur-md">
+              <p className="px-4 pb-2 pt-3.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F5F5F0]/75 dark:text-muted-foreground">
+                Tools
+              </p>
+              <ul className="text-[13px]">
+                {HERO_TOOLS.map((tool) => (
+                  <li
+                    key={tool.code}
+                    className="flex items-center gap-3 border-t border-white/10 dark:border-border/70 px-4 py-2"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`grid w-6 h-6 place-items-center rounded-[5px] font-mono text-[11px] font-bold ring-1 ring-inset ${tool.badgeClass}`}
+                    >
+                      {tool.code}
+                    </span>
+                    <span className="font-medium text-[#F5F5F0] dark:text-foreground">
+                      {tool.name}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="border-t border-white/10 dark:border-border/70 px-4 py-2.5 text-[11px] text-[#F5F5F0]/75 dark:text-muted-foreground">
+                <span className="text-[#FF5C35] font-bold" aria-hidden="true">* </span>
+                CorelDraw &amp; Lightroom included
+              </p>
+            </div>
           </div>
 
+          {/* Bottom-Right Spinning Circular CTA Stamp (Desktop >= lg) */}
+          <div className="pointer-events-auto absolute right-[4%] xl:right-[6%] top-[69%] z-[2] hidden lg:block [@media(max-height:740px)]:hidden">
+            <a
+              href="#projects"
+              className="group relative grid w-[124px] h-[124px] place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 100 100"
+                className="absolute inset-0 w-full h-full text-foreground animate-spin [animation-duration:22s] motion-reduce:animate-none"
+              >
+                <defs>
+                  <path
+                    id="hero-stamp-circle"
+                    d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"
+                  />
+                </defs>
+                <text
+                  className="fill-current font-mono"
+                  textLength="232"
+                  lengthAdjust="spacing"
+                  style={{ fontSize: "7.8px" }}
+                >
+                  <textPath href="#hero-stamp-circle">
+                    OPEN TO WORK · LET&apos;S CREATE ·{" "}
+                  </textPath>
+                </text>
+              </svg>
+              <span className="grid w-12 h-12 place-items-center rounded-full bg-foreground text-lg text-background transition-colors duration-300 group-hover:bg-accent-solid group-hover:text-white shadow-md">
+                <span aria-hidden="true">↓</span>
+                <span className="sr-only">Explore selected work</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        {/* Bottom Metadata Ribbon */}
+        <div className="relative z-[3] border-t border-border/80 bg-background/95 backdrop-blur-xs">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 py-4 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground items-center">
+            <span className="text-foreground font-bold">Mohammad Saquib</span>
+            <span className="text-right md:text-left whitespace-nowrap">
+              Crafts{" "}
+              <span className="text-accent font-bold">
+                {SPECIALTIES[specialtyIdx]}
+              </span>
+            </span>
+            <span className="hidden md:block">Vismora Studio — India</span>
+            <a
+              href="#projects"
+              className="hidden md:inline-flex justify-self-end items-center gap-1.5 text-foreground hover:text-accent transition-colors font-bold"
+            >
+              <span>Scroll to work</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          {/* Mobile & Tablet Clean Intro + Primary CTAs (< lg) */}
+          <div className="pb-8 pt-2 lg:hidden">
+            <p className="font-editorial italic text-xl text-foreground/90 mb-1.5">
+              a little structure, a lot of soul.
+            </p>
+            <p className="max-w-prose text-sm sm:text-base leading-relaxed text-muted-foreground mb-5">
+              Senior Brand &amp; Packaging Designer turning ambitious ideas into distinctive visual identities, shelf-ready packaging, and campaign creatives.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-full bg-accent-solid hover:bg-[#a9280a] px-6 py-3 min-h-[44px] text-xs font-mono font-bold uppercase tracking-wider text-white shadow-md transition-all"
+              >
+                <span>Explore My Work</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 min-h-[44px] text-xs font-mono font-bold uppercase tracking-wider text-foreground hover:border-accent transition-all"
+              >
+                <span>Let&apos;s Collaborate</span>
+              </a>
+            </div>
+          </div>
         </div>
       </Container>
     </section>

@@ -32,7 +32,7 @@ export function Skills() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-12 gap-4">
           <div>
             <div className="inline-block px-3 py-1 bg-card border-2 border-border shadow-hard rounded-full text-xs font-mono font-bold tracking-widest uppercase mb-3 text-muted-foreground">
-              05 — Tech Stack
+              06 — Tech Stack
             </div>
             <h2 className="text-4xl md:text-5xl font-display font-bold tracking-tighter text-foreground">
               My Toolkit & <span className="text-brand-gradient">Expertise</span>

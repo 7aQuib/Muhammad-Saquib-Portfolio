@@ -8,6 +8,7 @@ const CategoryProjects = dynamic(() => import("@/components/CategoryProjects").t
 const About = dynamic(() => import("@/components/About").then((mod) => mod.About));
 const ProcessTimeline = dynamic(() => import("@/components/ProcessTimeline").then((mod) => mod.ProcessTimeline));
 const Services = dynamic(() => import("@/components/Services").then((mod) => mod.Services));
+const WorkShowcase = dynamic(() => import("@/components/WorkShowcase").then((mod) => mod.WorkShowcase));
 const Skills = dynamic(() => import("@/components/Skills").then((mod) => mod.Skills));
 const Testimonials = dynamic(() => import("@/components/Testimonials").then((mod) => mod.Testimonials));
 const Contact = dynamic(() => import("@/components/Contact").then((mod) => mod.Contact));
@@ -40,6 +41,8 @@ export default function Home() {
         {/* Scroll-animated timeline for The Process */}
         <ProcessTimeline />
         <Services />
+        {/* Harshit-inspired folder decks, social feeds, phone carousel & print mockups */}
+        <WorkShowcase />
         <Skills />
         <Testimonials />
         <Contact />

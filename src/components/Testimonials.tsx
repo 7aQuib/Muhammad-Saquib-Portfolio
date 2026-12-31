@@ -85,7 +85,7 @@ export function Testimonials() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
           <div className="text-center md:text-left">
             <div className="inline-block px-3 py-1 bg-card border-2 border-border shadow-hard rounded-full text-xs font-mono font-bold tracking-widest uppercase mb-3 text-muted-foreground">
-              06 — Client Love
+              07 — Client Love
             </div>
             <h2 className="text-4xl font-display text-foreground tracking-tight mb-2 md:mb-4">Don't just take my word for it.</h2>
             <p className="text-muted-foreground block md:hidden mb-2 text-sm font-mono">

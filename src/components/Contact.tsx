@@ -173,7 +173,7 @@ export function Contact() {
         <header className="mb-10 md:mb-14">
           <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
             <span>
-              <span className="font-bold text-foreground">07</span> — Contact
+              <span className="font-bold text-foreground">08</span> — Contact
             </span>
             <span className="inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-accent-solid" aria-hidden="true" />

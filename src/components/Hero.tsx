@@ -163,8 +163,8 @@ export function Hero() {
             </p>
           </div>
 
-          {/* Left Column Floating Stack: Status Card + Identity Pill (Desktop >= lg) */}
-          <div className="pointer-events-auto absolute left-0 top-[20%] xl:top-[19%] bottom-5 z-[2] hidden w-[245px] xl:w-[285px] lg:flex flex-col justify-between gap-3">
+          {/* Left Column Floating Stack: Status Card (Desktop >= lg, clear below DESIGNER) */}
+          <div className="pointer-events-auto absolute left-0 top-[138px] xl:top-[168px] bottom-5 z-[2] hidden w-[245px] xl:w-[285px] lg:flex flex-col justify-start">
             <div className="rounded-[20px] border border-border bg-card/90 p-4 xl:p-5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.28)] backdrop-blur-md">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
@@ -193,23 +193,26 @@ export function Hero() {
                 </a>
               </div>
             </div>
+          </div>
 
-            <div className="w-fit flex items-center gap-3 rounded-full bg-[#141414] text-[#F5F5F0] border border-white/15 py-2 pl-2 pr-3 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]">
+          {/* Centered Mail & Identity Block Overlapping Lower Subject Portrait */}
+          <div className="pointer-events-auto absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-[4]">
+            <div className="w-fit flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#141414]/95 text-[#F5F5F0] border border-white/25 py-1.5 pl-1.5 pr-2 sm:py-2 sm:pl-2 sm:pr-2.5 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.1)] backdrop-blur-md">
               <span className="relative flex-shrink-0">
                 <Image
                   src={avatarImg}
                   alt="Mohammad Saquib avatar"
                   width={40}
                   height={40}
-                  className="w-10 h-10 rounded-full object-cover object-top bg-[#222220]"
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover object-top bg-[#222220]"
                 />
                 <span
                   aria-hidden="true"
                   className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#141414] bg-[#2FBF55]"
                 />
               </span>
-              <div className="leading-tight pr-1">
-                <p className="text-[13px] font-semibold text-[#F5F5F0]">Mohammad Saquib</p>
+              <div className="leading-tight pr-1 whitespace-nowrap">
+                <p className="text-[12px] sm:text-[13px] font-semibold text-[#F5F5F0]">Mohammad Saquib</p>
                 <p className="font-mono text-[10px] text-[#B8B8B2]">
                   brand &amp; packaging
                 </p>
@@ -217,7 +220,7 @@ export function Hero() {
               <a
                 href="mailto:mohammadsaquib693@gmail.com"
                 title="Drop a hello: mohammadsaquib693@gmail.com"
-                className="ml-1 grid w-9 h-9 place-items-center rounded-full bg-white/15 hover:bg-accent-solid text-white transition-colors"
+                className="ml-0.5 sm:ml-1 grid w-10 h-10 sm:w-11 sm:h-11 place-items-center rounded-full bg-white/15 hover:bg-accent-solid text-white transition-colors"
               >
                 <span className="sr-only">Email Mohammad Saquib</span>
                 <Mail className="w-4 h-4" aria-hidden="true" />
@@ -225,41 +228,8 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Tablet-Only Identity Pill Fallback (md..lg) */}
-          <div className="pointer-events-auto absolute left-0 bottom-5 z-[2] hidden md:block lg:hidden">
-            <div className="flex items-center gap-3 rounded-full bg-[#141414] text-[#F5F5F0] border border-white/15 py-2 pl-2 pr-3 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]">
-              <span className="relative flex-shrink-0">
-                <Image
-                  src={avatarImg}
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="w-10 h-10 rounded-full object-cover object-top bg-[#222220]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#141414] bg-[#2FBF55]"
-                />
-              </span>
-              <div className="leading-tight pr-1">
-                <p className="text-[13px] font-semibold text-[#F5F5F0]">Mohammad Saquib</p>
-                <p className="font-mono text-[10px] text-[#B8B8B2]">
-                  brand &amp; packaging
-                </p>
-              </div>
-              <a
-                href="mailto:mohammadsaquib693@gmail.com"
-                title="Drop a hello: mohammadsaquib693@gmail.com"
-                className="ml-1 grid w-9 h-9 place-items-center rounded-full bg-white/15 hover:bg-accent-solid text-white transition-colors"
-              >
-                <span className="sr-only">Email Mohammad Saquib</span>
-                <Mail className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column Floating Stack: Animated "Craft" Specialty Card + Circular Stamp (Desktop >= lg) */}
-          <div className="pointer-events-auto absolute right-0 top-[20%] xl:top-[19%] bottom-5 z-[2] hidden w-[232px] xl:w-[258px] lg:flex flex-col items-end justify-between gap-3">
+          {/* Right Column Floating Stack: Animated "Craft" Specialty Card + Circular Scroll Button (Desktop >= lg) */}
+          <div className="pointer-events-auto absolute right-0 top-[138px] xl:top-[168px] bottom-5 z-[2] hidden w-[232px] xl:w-[258px] lg:flex flex-col items-end justify-between gap-3">
             <div
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
@@ -314,12 +284,13 @@ export function Hero() {
 
             <a
               href="#projects"
-              className="group relative grid w-[112px] h-[112px] place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(max-height:740px)]:hidden"
+              aria-label="Scroll down to see more work"
+              className="group relative grid w-[108px] h-[108px] place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <svg
                 aria-hidden="true"
                 viewBox="0 0 100 100"
-                className="absolute inset-0 w-full h-full text-foreground animate-spin [animation-duration:22s] motion-reduce:animate-none"
+                className="absolute inset-0 w-full h-full text-foreground animate-spin [animation-duration:22s]"
               >
                 <defs>
                   <path
@@ -328,17 +299,16 @@ export function Hero() {
                   />
                 </defs>
                 <text
-                  className="fill-current font-mono"
-                  style={{ fontSize: "7.1px", letterSpacing: "0.14em" }}
+                  className="fill-current font-mono font-bold"
+                  style={{ fontSize: "6.4px", letterSpacing: "0.11em" }}
                 >
                   <textPath href="#hero-stamp-circle">
-                    OPEN TO WORK · LET&apos;S CREATE ·{" "}
+                    SCROLL DOWN · SEE MORE WORK ·{" "}
                   </textPath>
                 </text>
               </svg>
               <span className="grid w-11 h-11 place-items-center rounded-full bg-foreground text-base text-background transition-colors duration-300 group-hover:bg-accent-solid group-hover:text-white shadow-md">
                 <span aria-hidden="true">↓</span>
-                <span className="sr-only">Explore selected work</span>
               </span>
             </a>
           </div>

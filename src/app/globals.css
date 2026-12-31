@@ -190,7 +190,7 @@ textarea:focus-visible {
 @keyframes heroPanelRise {
   0% {
     opacity: 0;
-    transform: translateY(32px);
+    transform: translateY(44px);
   }
   100% {
     opacity: 1;
@@ -203,14 +203,7 @@ textarea:focus-visible {
 }
 
 .animate-craft-panel {
-  animation: heroPanelRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-craft-word,
-  .animate-craft-panel {
-    animation: none;
-  }
+  animation: heroPanelRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Scoped variants for Service Page Tension System (Phase 7) */

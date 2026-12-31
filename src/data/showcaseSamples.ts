@@ -28,7 +28,7 @@ export interface ClientPhoneFeed {
 export interface PrintMockupPanel {
   id: string;
   railTitle: string;
-  railTheme: "navy" | "charcoal" | "vermilion";
+  railTheme: "brand" | "charcoal";
   caption: string;
   subcaption: string;
   reverseOnDesktop?: boolean;
@@ -280,7 +280,7 @@ export const PRINT_MOCKUP_PANELS: PrintMockupPanel[] = [
   {
     id: "posters-panel",
     railTitle: "Posters",
-    railTheme: "navy",
+    railTheme: "brand",
     caption: "Botanical Citrus Launch & Swiss Studio Edition Posters",
     subcaption: "Hands-on tactile print presentation framed against studio brick.",
     reverseOnDesktop: false,
@@ -321,7 +321,7 @@ export const PRINT_MOCKUP_PANELS: PrintMockupPanel[] = [
   {
     id: "packaging-panel",
     railTitle: "Packaging",
-    railTheme: "vermilion",
+    railTheme: "brand",
     caption: "Rigid Gift Unboxing System & Retail Cold-Pressed Trio",
     subcaption: "Embossed matte-black box dielines paired with production 250ml & 1000ml PET bottles.",
     reverseOnDesktop: false,
@@ -345,7 +345,7 @@ export const PRINT_MOCKUP_PANELS: PrintMockupPanel[] = [
   {
     id: "identity-panel",
     railTitle: "Stationery",
-    railTheme: "navy",
+    railTheme: "charcoal",
     caption: "Executive Print Stationery & Flagship Storefront Signage",
     subcaption: "Cohesive brand extension across letterheads, embossed folders, apparel, and backlit retail architecture.",
     reverseOnDesktop: true,
@@ -369,7 +369,7 @@ export const PRINT_MOCKUP_PANELS: PrintMockupPanel[] = [
   {
     id: "exhibition-panel",
     railTitle: "Exhibition",
-    railTheme: "charcoal",
+    railTheme: "brand",
     caption: "3D Trade Show Stall, Roll-Up Standees & Fleet Livery",
     subcaption: "Physical trade-fair architecture and vehicle wraps built to turn heads at conventions and on roads.",
     reverseOnDesktop: false,
@@ -393,7 +393,7 @@ export const PRINT_MOCKUP_PANELS: PrintMockupPanel[] = [
   {
     id: "merch-panel",
     railTitle: "Merch",
-    railTheme: "vermilion",
+    railTheme: "charcoal",
     caption: "Embroidered Corporate Uniforms & Branded Headwear",
     subcaption: "Production stitch-ready apparel and cap mockups tailored for field & logistics teams.",
     reverseOnDesktop: true,

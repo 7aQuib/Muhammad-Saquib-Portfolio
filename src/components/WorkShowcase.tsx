@@ -27,13 +27,13 @@ import {
 
 const FAN_TRANSFORMS = [
   {
-    rest: "-translate-x-[34%] translate-y-4 -rotate-[15deg]",
-    hover: "group-hover:-translate-x-[46%] group-hover:translate-y-0 group-hover:-rotate-[19deg]",
+    rest: "-translate-x-[36%] translate-y-3 -rotate-[15deg]",
+    hover: "group-hover:-translate-x-[48%] group-hover:-translate-y-1 group-hover:-rotate-[19deg]",
     z: "z-[1]",
   },
   {
-    rest: "-translate-x-[17%] translate-y-1.5 -rotate-[7deg]",
-    hover: "group-hover:-translate-x-[23%] group-hover:-translate-y-2 group-hover:-rotate-[9deg]",
+    rest: "-translate-x-[18%] translate-y-1 -rotate-[7deg]",
+    hover: "group-hover:-translate-x-[24%] group-hover:-translate-y-2.5 group-hover:-rotate-[9deg]",
     z: "z-[2]",
   },
   {
@@ -42,21 +42,20 @@ const FAN_TRANSFORMS = [
     z: "z-[3]",
   },
   {
-    rest: "translate-x-[17%] translate-y-1.5 rotate-[7deg]",
-    hover: "group-hover:translate-x-[23%] group-hover:-translate-y-2 group-hover:rotate-[9deg]",
+    rest: "translate-x-[18%] translate-y-1 rotate-[7deg]",
+    hover: "group-hover:translate-x-[24%] group-hover:-translate-y-2.5 group-hover:rotate-[9deg]",
     z: "z-[2]",
   },
   {
-    rest: "translate-x-[34%] translate-y-4 rotate-[15deg]",
-    hover: "group-hover:translate-x-[46%] group-hover:translate-y-0 group-hover:rotate-[19deg]",
+    rest: "translate-x-[36%] translate-y-3 rotate-[15deg]",
+    hover: "group-hover:translate-x-[48%] group-hover:-translate-y-1 group-hover:rotate-[19deg]",
     z: "z-[1]",
   },
 ];
 
 const RAIL_BG_CLASS: Record<PrintMockupPanel["railTheme"], string> = {
-  navy: "bg-[#132347] text-white",
+  brand: "bg-accent-solid text-white",
   charcoal: "bg-[#141414] text-[#F5F5F0]",
-  vermilion: "bg-[#C8320F] text-white",
 };
 
 function ArchiveFolderDeck({
@@ -68,21 +67,21 @@ function ArchiveFolderDeck({
 }) {
   return (
     <article className="flex flex-col">
-      {/* Interactive Tactile Manila Folder with 5 Fanned Samples */}
-      <div className="group relative aspect-[10/8] w-full max-w-[540px] mx-auto pt-8 select-none">
-        {/* Folder Back Tab */}
+      {/* Compact Manila Folder Base Holding Larger Prominence Fanned Creative Cards */}
+      <div className="group relative h-[300px] sm:h-[340px] w-full max-w-[460px] mx-auto select-none">
+        {/* Compact Folder Back Silhouette (lower 52%) */}
         <div
           aria-hidden="true"
-          className="absolute top-2 left-0 w-[40%] h-8 rounded-t-[16px] bg-[#D89B28] border-t border-x border-black/15"
-        />
-        {/* Folder Back Leaf */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-8 bottom-0 rounded-[22px] rounded-tl-none bg-[#E6AB38] border border-black/10 shadow-inner"
-        />
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[78%] max-w-[335px] h-[52%]"
+        >
+          {/* Small Folder Index Tab */}
+          <div className="absolute top-0 left-0 w-[40%] h-5 rounded-t-[12px] bg-[#D89B28] border-t border-x border-black/15" />
+          {/* Folder Back Leaf */}
+          <div className="absolute inset-x-0 top-4 bottom-0 rounded-[18px] rounded-tl-none bg-[#E6AB38] border border-black/10 shadow-inner" />
+        </div>
 
-        {/* Fanned 4:5 Sample Cards */}
-        <div className="relative z-10 h-full w-full flex items-end justify-center pb-[18%] px-4">
+        {/* Fanned Creative Artwork Cards — Taller & Wider Than Folder Base */}
+        <div className="relative z-10 h-full w-full flex items-end justify-center px-3">
           {deck.cards.map((card, idx) => {
             const fan = FAN_TRANSFORMS[idx] ?? FAN_TRANSFORMS[2];
             return (
@@ -91,13 +90,13 @@ function ArchiveFolderDeck({
                 type="button"
                 onClick={() => onSelectArtwork(card)}
                 aria-label={`Inspect ${card.title} (${card.client})`}
-                className={`absolute bottom-[22%] w-[33%] aspect-[4/5] rounded-[10px] overflow-hidden bg-white shadow-[0_16px_34px_-14px_rgba(0,0,0,0.55)] ring-1 ring-black/15 transition-all duration-500 ease-out hover:z-30 hover:scale-105 cursor-pointer ${fan.rest} ${fan.hover} ${fan.z}`}
+                className={`absolute bottom-[15%] w-[41%] max-w-[186px] aspect-[4/5] rounded-[10px] overflow-hidden bg-white shadow-[0_18px_36px_-14px_rgba(0,0,0,0.6)] ring-1 ring-black/15 transition-all duration-500 ease-out hover:z-30 hover:scale-105 cursor-pointer ${fan.rest} ${fan.hover} ${fan.z}`}
               >
                 <Image
                   src={card.src}
                   alt={card.alt}
                   fill
-                  sizes="(max-width: 768px) 30vw, 190px"
+                  sizes="(max-width: 768px) 38vw, 200px"
                   className="object-cover object-center"
                 />
               </button>
@@ -105,29 +104,29 @@ function ArchiveFolderDeck({
           })}
         </div>
 
-        {/* Folder Front Pocket */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[48%] rounded-[22px] bg-gradient-to-b from-[#FCD363] via-[#F9C646] to-[#EEA928] border-t border-white/50 shadow-[0_-12px_28px_-14px_rgba(0,0,0,0.35)] px-6 py-5 flex flex-col justify-between">
+        {/* Compact Front Manila Pocket */}
+        <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 z-20 w-[78%] max-w-[335px] h-[35%] rounded-[18px] bg-gradient-to-b from-[#FCD363] via-[#F9C646] to-[#EEA928] border-t border-white/50 shadow-[0_-10px_24px_-12px_rgba(0,0,0,0.35)] px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#4E3302]">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E3302]">
               {deck.code}
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#141414]/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#3A2501]">
+            <span className="inline-flex items-center rounded-full bg-[#141414]/10 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-[#3A2501]">
               {deck.cards.length} Shots
             </span>
           </div>
 
-          <div className="flex items-end justify-between gap-4 border-t border-[#4E3302]/20 pt-3">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4E3302]">
+          <div className="flex items-end justify-between gap-3 border-t border-[#4E3302]/20 pt-2">
+            <div className="min-w-0">
+              <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#4E3302] truncate">
                 {deck.kicker}
               </p>
-              <p className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#141414]">
+              <p className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#141414] truncate">
                 {deck.title}
               </p>
             </div>
             <span
               aria-hidden="true"
-              className="grid w-9 h-9 place-items-center rounded-full bg-[#141414] text-white text-sm shrink-0"
+              className="grid w-7 h-7 place-items-center rounded-full bg-[#141414] text-white text-xs shrink-0"
             >
               ↗
             </span>
@@ -136,7 +135,7 @@ function ArchiveFolderDeck({
       </div>
 
       {/* Folder Context & Deliverable Pills */}
-      <div className="mt-6 max-w-[540px] mx-auto w-full">
+      <div className="mt-5 max-w-[460px] mx-auto w-full">
         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
           {deck.summary}
         </p>
@@ -524,18 +523,18 @@ export function WorkShowcase() {
 
         {/* 4. Print, Billboard & Studio Mockup Showcase Panels */}
         <div className="space-y-8">
-          {/* Dark Navy Showcase Intro Banner */}
-          <div className="rounded-[28px] bg-[#132347] text-white p-8 sm:p-12 md:p-14 border border-white/10 shadow-xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">
+          {/* Brand Vermilion Showcase Intro Banner */}
+          <div className="rounded-[28px] bg-accent-solid text-white p-8 sm:p-12 md:p-14 border border-border shadow-xl relative overflow-hidden">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/95 font-semibold">
               Print, OOH &amp; Brand Collateral Mockups
             </p>
-            <h3 className="mt-3 font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05]">
+            <h3 className="mt-3 font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05] text-white">
               Mockups off the screen,{" "}
-              <span className="font-editorial italic font-normal text-[#FF8D70]">
+              <span className="font-editorial italic font-normal text-white underline decoration-white/45 underline-offset-8">
                 built for reality.
               </span>
             </h3>
-            <p className="mt-4 max-w-2xl text-sm sm:text-base text-white/80 leading-relaxed">
+            <p className="mt-4 max-w-2xl text-sm sm:text-base text-white/95 leading-relaxed">
               From hand-held launch posters and golden-hour city billboards to executive stationery, cold-pressed multi-SKU packs, and corporate merchandise.
             </p>
           </div>

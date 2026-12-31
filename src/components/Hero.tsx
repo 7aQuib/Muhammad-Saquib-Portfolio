@@ -9,50 +9,47 @@ import avatarImg from "@/Assets/Images/Muhammad Saquib Ansari.png";
 
 const DISPLAY_LETTERS = ["D", "E", "S", "I", "G", "N", "E", "R"];
 
-const SPECIALTIES = [
-  "brand identities",
-  "packaging systems",
-  "social creatives",
-  "ads campaigns",
-];
-
-const HERO_TOOLS = [
+const CRAFT_ITEMS = [
   {
-    code: "Ai",
-    name: "Illustrator",
-    badgeClass: "bg-[#330000] text-[#FF9A00] ring-[#FF9A00]/60",
+    primary: "Brand",
+    emphasis: "Identities",
+    detail: "Systems built for recall",
   },
   {
-    code: "Ps",
-    name: "Photoshop",
-    badgeClass: "bg-[#001E36] text-[#31A8FF] ring-[#31A8FF]/60",
+    primary: "Packaging",
+    emphasis: "Systems",
+    detail: "Shelf-ready tactile craft",
   },
   {
-    code: "Fg",
-    name: "Figma",
-    badgeClass: "bg-[#1E1E1E] text-[#FF7262] ring-[#FF7262]/60",
+    primary: "Social Media",
+    emphasis: "Creatives",
+    detail: "Thumb-stopping visual stories",
   },
   {
-    code: "Ae",
-    name: "After Effects",
-    badgeClass: "bg-[#00005B] text-[#9999FF] ring-[#9999FF]/60",
+    primary: "Ads Campaign",
+    emphasis: "Creatives",
+    detail: "High-converting creative sets",
   },
   {
-    code: "Pr",
-    name: "Premiere Pro",
-    badgeClass: "bg-[#2A0038] text-[#EA77FF] ring-[#EA77FF]/60",
+    primary: "Creative",
+    emphasis: "Direction",
+    detail: "Cohesive brand leadership",
   },
 ];
 
 export function Hero() {
-  const [specialtyIdx, setSpecialtyIdx] = useState(0);
+  const [craftIdx, setCraftIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
+    if (isPaused) return;
     const id = window.setInterval(() => {
-      setSpecialtyIdx((prev) => (prev + 1) % SPECIALTIES.length);
-    }, 2800);
+      setCraftIdx((prev) => (prev + 1) % CRAFT_ITEMS.length);
+    }, 2600);
     return () => window.clearInterval(id);
-  }, []);
+  }, [isPaused]);
+
+  const activeCraft = CRAFT_ITEMS[craftIdx];
 
   return (
     <section
@@ -104,12 +101,12 @@ export function Hero() {
       </Container>
 
       {/* Layered Portrait + Orbital Ring + Floating Editorial Cards */}
-      <Container className="relative z-10 -mt-[6.5vw] sm:-mt-[5.5vw] md:-mt-[4.5vw] lg:-mt-[62px]">
-        <div className="relative mx-auto flex justify-center items-end md:min-h-[450px] lg:min-h-[490px] pt-2">
+      <Container className="relative z-10 -mt-[10.5vw] sm:-mt-[9.5vw] md:-mt-[9vw] lg:-mt-[108px] xl:-mt-[126px]">
+        <div className="relative mx-auto flex justify-center items-end md:min-h-[450px] lg:min-h-[500px] xl:min-h-[530px] pt-2">
           {/* Concentric Orbital SVG Ring + Revolving Vermilion Satellite */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[4%] aspect-square w-[min(86vw,500px)] -translate-x-1/2"
+            className="pointer-events-none absolute left-1/2 top-[3%] aspect-square w-[min(90vw,540px)] -translate-x-1/2"
           >
             <svg viewBox="0 0 100 100" className="w-full h-full overflow-visible text-foreground">
               <circle
@@ -137,13 +134,13 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Transparent Cutout Portrait Resting Flush Against Bottom Rule */}
-          <div className="pointer-events-none select-none relative z-[1] flex justify-center w-[min(78vw,320px)] sm:w-[355px] md:w-[410px] lg:w-[445px]">
+          {/* Transparent Cutout Portrait Covering Lower Half of "G" & Resting Flush on Bottom Rule */}
+          <div className="pointer-events-none select-none relative z-[1] flex justify-center w-[min(86vw,350px)] sm:w-[400px] md:w-[455px] lg:w-[485px] xl:w-[525px]">
             <Image
               src={heroImg}
               alt="Mohammad Saquib — Senior Brand & Packaging Designer"
               priority
-              sizes="(max-width: 768px) 80vw, 460px"
+              sizes="(max-width: 768px) 90vw, 540px"
               className="relative z-[1] block h-auto w-full drop-shadow-[0_24px_32px_rgba(14,14,13,0.18)]"
             />
           </div>
@@ -151,7 +148,7 @@ export function Hero() {
           {/* Floating "that's me" Sticker Callout */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-[calc(50%+125px)] top-[9%] z-[3] hidden lg:block"
+            className="pointer-events-none absolute left-[calc(50%+150px)] xl:left-[calc(50%+168px)] top-[14%] z-[3] hidden lg:block"
           >
             <p className="inline-block -rotate-6 rounded-full bg-card/95 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-foreground border border-border shadow-md">
               that&apos;s me <span className="text-accent font-bold">✦</span>
@@ -159,7 +156,7 @@ export function Hero() {
           </div>
 
           {/* Left Column Floating Stack: Status Card + Identity Pill (Desktop >= lg) */}
-          <div className="pointer-events-auto absolute left-0 top-[8%] bottom-5 z-[2] hidden w-[285px] lg:flex flex-col justify-between gap-3">
+          <div className="pointer-events-auto absolute left-0 top-[20%] xl:top-[19%] bottom-5 z-[2] hidden w-[245px] xl:w-[285px] lg:flex flex-col justify-between gap-3">
             <div className="rounded-[20px] border border-border bg-card/90 p-4 xl:p-5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.28)] backdrop-blur-md">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
@@ -253,34 +250,58 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column Floating Stack: Tools Dark Card + Circular Stamp (Desktop >= lg) */}
-          <div className="pointer-events-auto absolute right-0 top-[8%] bottom-5 z-[2] hidden w-[225px] lg:flex flex-col items-end justify-between gap-3">
-            <div className="w-full overflow-hidden rounded-[20px] bg-[#141414]/95 text-[#F5F5F0] border border-white/15 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.45)] backdrop-blur-md">
-              <p className="px-4 pb-1.5 pt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#B8B8B2]">
-                Tools
+          {/* Right Column Floating Stack: Animated "Craft" Specialty Card + Circular Stamp (Desktop >= lg) */}
+          <div className="pointer-events-auto absolute right-0 top-[20%] xl:top-[19%] bottom-5 z-[2] hidden w-[232px] xl:w-[258px] lg:flex flex-col items-end justify-between gap-3">
+            <div
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              className="w-full overflow-hidden rounded-[20px] bg-[#141414]/95 text-[#F5F5F0] border border-white/15 p-4 xl:p-5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.45)] backdrop-blur-md"
+            >
+              <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#B8B8B2]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF5C35] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
+                  Focus
+                </span>
+                <span className="font-bold text-[#FF5C35]" aria-hidden="true">
+                  0{craftIdx + 1} / 0{CRAFT_ITEMS.length}
+                </span>
+              </div>
+
+              <p className="sr-only">
+                Craft: Brand Identities, Packaging Systems, Social Media Creatives, Ads Campaign Creatives, Creative Direction.
               </p>
-              <ul className="text-[13px]">
-                {HERO_TOOLS.map((tool) => (
-                  <li
-                    key={tool.code}
-                    className="flex items-center gap-3 border-t border-white/10 px-4 py-1.5"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`grid w-6 h-6 place-items-center rounded-[5px] font-mono text-[11px] font-bold ring-1 ring-inset ${tool.badgeClass}`}
-                    >
-                      {tool.code}
-                    </span>
-                    <span className="font-medium text-[#F5F5F0]">
-                      {tool.name}
-                    </span>
-                  </li>
+
+              <div aria-hidden="true" className="py-3.5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#B8B8B2] mb-1.5">
+                  Craft
+                </p>
+                <div className="overflow-hidden h-[78px] xl:h-[82px] flex flex-col justify-center">
+                  <div key={craftIdx} className="animate-craft-word">
+                    <p className="font-display text-[22px] xl:text-[24px] font-bold leading-[1.08] tracking-tight text-[#F5F5F0]">
+                      {activeCraft.primary}
+                    </p>
+                    <p className="font-editorial italic text-[23px] xl:text-[25px] font-normal leading-[1.08] text-[#FF5C35]">
+                      {activeCraft.emphasis}
+                    </p>
+                    <p className="mt-1.5 text-[11px] leading-tight text-[#B8B8B2] truncate">
+                      {activeCraft.detail}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 border-t border-white/10 pt-3" aria-hidden="true">
+                {CRAFT_ITEMS.map((item, idx) => (
+                  <span
+                    key={item.primary + item.emphasis}
+                    className={`h-1 rounded-full transition-all duration-300 ${
+                      idx === craftIdx
+                        ? "w-7 bg-[#FF5C35]"
+                        : "w-2 bg-white/20"
+                    }`}
+                  />
                 ))}
-              </ul>
-              <p className="border-t border-white/10 px-4 py-2 text-[11px] text-[#B8B8B2]">
-                <span className="text-[#FF5C35] font-bold" aria-hidden="true">* </span>
-                CorelDraw &amp; Lightroom included
-              </p>
+              </div>
             </div>
 
             <a
@@ -317,14 +338,18 @@ export function Hero() {
 
         {/* Bottom Metadata Ribbon */}
         <div className="relative z-[3] border-t border-border/80 bg-background/95 backdrop-blur-xs">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 py-4 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground items-center">
-            <span className="text-foreground font-bold">Mohammad Saquib</span>
-            <span className="text-right md:text-left whitespace-nowrap">
-              Crafts{" "}
-              <span className="text-accent font-bold">
-                {SPECIALTIES[specialtyIdx]}
+          <div className="flex items-center justify-between gap-2 md:grid md:grid-cols-4 md:gap-3 py-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-muted-foreground">
+            <span className="text-foreground font-bold shrink-0">Mohammad Saquib</span>
+            <span className="text-right md:text-left truncate lg:hidden">
+              Craft{" "}
+              <span
+                key={craftIdx}
+                className="animate-craft-word inline-block text-accent font-bold"
+              >
+                {activeCraft.primary} {activeCraft.emphasis}
               </span>
             </span>
+            <span className="hidden lg:block">Visual Systems</span>
             <span className="hidden md:block">Vismora Studio — India</span>
             <a
               href="#projects"

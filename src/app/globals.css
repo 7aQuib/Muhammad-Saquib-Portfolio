@@ -176,6 +176,29 @@ textarea:focus-visible {
   animation: reveal 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) both;
 }
 
+@keyframes craftSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-craft-word {
+  animation: craftSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-craft-word {
+    animation: none;
+  }
+}
+
 /* Scoped variants for Service Page Tension System (Phase 7) */
 .svc-price {
   @apply px-6 py-4 bg-black text-white text-lg font-medium translate-y-2 shadow-sm inline-block whitespace-nowrap rounded-md;

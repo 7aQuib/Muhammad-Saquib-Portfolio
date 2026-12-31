@@ -11,7 +11,7 @@ export function HeroMarquee() {
   ];
 
   return (
-    <div className="w-full border-y border-border/80 bg-card/70 backdrop-blur-md py-3 md:py-3.5 overflow-hidden relative z-20 shadow-xs">
+    <div className="w-full lg:mt-8 xl:mt-10 [@media(max-height:780px)]:lg:mt-4 border-y border-border/80 bg-card/70 backdrop-blur-md py-3 md:py-3.5 overflow-hidden relative z-20 shadow-xs">
       <div className="flex w-fit animate-marquee whitespace-nowrap">
         {[...Array(4)].map((_, i) => (
           <div

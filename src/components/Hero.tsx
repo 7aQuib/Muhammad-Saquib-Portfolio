@@ -354,6 +354,7 @@ export function Hero() {
           </div>
         </div>
       </Container>
+      <div className="hidden lg:block h-px w-full bg-border/80" aria-hidden="true" />
     </section>
   );
 }

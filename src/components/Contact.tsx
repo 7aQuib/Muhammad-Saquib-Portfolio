@@ -32,7 +32,7 @@ const TIMELINE_OPTIONS = [
 ];
 
 const BRIEF_INPUT_CLASS =
-  "inline-block border-b border-foreground/30 bg-transparent px-1.5 py-0.5 text-accent font-semibold placeholder:font-normal placeholder:text-muted-foreground/70 outline-none focus:outline-none focus-visible:outline-none focus:border-accent focus:shadow-[0_1.5px_0_0_var(--color-accent)] transition-[border-color,box-shadow]";
+  "inline-block border-b border-foreground/30 bg-transparent px-1.5 py-0.5 font-editorial italic font-normal text-[1.16em] leading-tight tracking-normal text-accent placeholder:font-editorial placeholder:italic placeholder:font-normal placeholder:text-muted-foreground/75 outline-none focus:outline-none focus-visible:outline-none focus:border-accent focus:shadow-[0_1.5px_0_0_var(--color-accent)] transition-[border-color,box-shadow]";
 
 const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/muhammad-saquib-ansari-823621381/" },

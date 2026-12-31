@@ -179,22 +179,36 @@ textarea:focus-visible {
 @keyframes craftSlideUp {
   0% {
     opacity: 0;
-    transform: translateY(16px);
-    filter: blur(4px);
+    transform: translateY(110%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+@keyframes heroPanelRise {
+  0% {
+    opacity: 0;
+    transform: translateY(32px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
 .animate-craft-word {
-  animation: craftSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: craftSlideUp 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-craft-panel {
+  animation: heroPanelRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-craft-word {
+  .animate-craft-word,
+  .animate-craft-panel {
     animation: none;
   }
 }

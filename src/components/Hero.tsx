@@ -134,8 +134,16 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Transparent Cutout Portrait Covering Lower Half of "G" & Resting Flush on Bottom Rule */}
-          <div className="pointer-events-none select-none relative z-[1] flex justify-center w-[min(86vw,350px)] sm:w-[400px] md:w-[455px] lg:w-[485px] xl:w-[525px]">
+          {/* Transparent Cutout Portrait Covering Lower Half of "G" with Soft Shoulder Edge Fade */}
+          <div
+            className="pointer-events-none select-none relative z-[1] flex justify-center w-[min(86vw,350px)] sm:w-[400px] md:w-[455px] lg:w-[485px] xl:w-[525px]"
+            style={{
+              maskImage:
+                "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.18) 6%, rgba(0,0,0,0.65) 14%, black 22%, black 78%, rgba(0,0,0,0.65) 86%, rgba(0,0,0,0.18) 94%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.18) 6%, rgba(0,0,0,0.65) 14%, black 22%, black 78%, rgba(0,0,0,0.65) 86%, rgba(0,0,0,0.18) 94%, transparent 100%)",
+            }}
+          >
             <Image
               src={heroImg}
               alt="Mohammad Saquib — Senior Brand & Packaging Designer"
@@ -255,7 +263,7 @@ export function Hero() {
             <div
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
-              className="w-full overflow-hidden rounded-[20px] bg-[#141414]/95 text-[#F5F5F0] border border-white/15 p-4 xl:p-5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.45)] backdrop-blur-md"
+              className="animate-craft-panel w-full overflow-hidden rounded-[20px] bg-[#141414]/95 text-[#F5F5F0] border border-white/15 p-4 xl:p-5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.45)] backdrop-blur-md"
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#B8B8B2]">
                 <span className="inline-flex items-center gap-1.5">
@@ -336,32 +344,22 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Bottom Metadata Ribbon */}
-        <div className="relative z-[3] border-t border-border/80 bg-background/95 backdrop-blur-xs">
-          <div className="flex items-center justify-between gap-2 md:grid md:grid-cols-4 md:gap-3 py-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-muted-foreground">
-            <span className="text-foreground font-bold shrink-0">Mohammad Saquib</span>
-            <span className="text-right md:text-left truncate lg:hidden">
-              Craft{" "}
-              <span
-                key={craftIdx}
-                className="animate-craft-word inline-block text-accent font-bold"
-              >
-                {activeCraft.primary} {activeCraft.emphasis}
+        {/* Mobile & Tablet Clean Intro + Primary CTAs (< lg) */}
+        <div className="relative z-[3] border-t border-border/80 bg-background/95 backdrop-blur-xs lg:hidden">
+          <div className="pb-8 pt-4">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#141414] px-3.5 py-1.5 text-[#F5F5F0] shadow-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FF5C35] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#B8B8B2]">
+                Craft
               </span>
-            </span>
-            <span className="hidden lg:block">Visual Systems</span>
-            <span className="hidden md:block">Vismora Studio — India</span>
-            <a
-              href="#projects"
-              className="hidden md:inline-flex justify-self-end items-center gap-1.5 text-foreground hover:text-accent transition-colors font-bold"
-            >
-              <span>Scroll to work</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-          </div>
+              <span className="overflow-hidden inline-flex items-center h-5" aria-hidden="true">
+                <span key={craftIdx} className="animate-craft-word font-display text-xs font-semibold text-[#F5F5F0] whitespace-nowrap">
+                  {activeCraft.primary}{" "}
+                  <span className="font-editorial italic text-[#FF5C35]">{activeCraft.emphasis}</span>
+                </span>
+              </span>
+            </div>
 
-          {/* Mobile & Tablet Clean Intro + Primary CTAs (< lg) */}
-          <div className="pb-8 pt-2 lg:hidden">
             <p className="font-editorial italic text-xl text-foreground/90 mb-1.5">
               a little structure, a lot of soul.
             </p>

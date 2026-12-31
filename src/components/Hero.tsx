@@ -54,7 +54,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative bg-background text-foreground overflow-x-clip pt-24 md:pt-28"
+      className="relative bg-background text-foreground overflow-x-clip pt-22 md:pt-24 [@media(max-height:780px)]:pt-20"
     >
       {/* Subtle architectural poster grid lines */}
       <div
@@ -101,8 +101,8 @@ export function Hero() {
       </Container>
 
       {/* Layered Portrait + Orbital Ring + Floating Editorial Cards */}
-      <Container className="relative z-10 -mt-[10.5vw] sm:-mt-[9.5vw] md:-mt-[9vw] lg:-mt-[108px] xl:-mt-[126px]">
-        <div className="relative mx-auto flex justify-center items-end md:min-h-[450px] lg:min-h-[500px] xl:min-h-[530px] pt-2">
+      <Container className="relative z-10 -mt-[10.5vw] sm:-mt-[9.5vw] md:-mt-[9vw] lg:-mt-[108px] xl:-mt-[126px] lg:[@media(max-height:780px)]:-mt-[114px] xl:[@media(max-height:780px)]:-mt-[114px]">
+        <div className="relative mx-auto flex justify-center items-end md:min-h-[450px] lg:min-h-[500px] xl:min-h-[530px] lg:[@media(max-height:780px)]:min-h-[455px] xl:[@media(max-height:780px)]:min-h-[455px] pt-2">
           {/* Concentric Orbital SVG Ring + Revolving Vermilion Satellite */}
           <div
             aria-hidden="true"
@@ -136,7 +136,7 @@ export function Hero() {
 
           {/* Transparent Cutout Portrait Covering Lower Half of "G" with Soft Shoulder Edge Fade */}
           <div
-            className="pointer-events-none select-none relative z-[1] flex justify-center w-[min(86vw,350px)] sm:w-[400px] md:w-[455px] lg:w-[485px] xl:w-[525px]"
+            className="pointer-events-none select-none relative z-[1] flex justify-center w-[min(86vw,350px)] sm:w-[400px] md:w-[455px] lg:w-[485px] xl:w-[525px] lg:[@media(max-height:780px)]:w-[440px] xl:[@media(max-height:780px)]:w-[455px]"
             style={{
               maskImage:
                 "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.18) 6%, rgba(0,0,0,0.65) 14%, black 22%, black 78%, rgba(0,0,0,0.65) 86%, rgba(0,0,0,0.18) 94%, transparent 100%)",
@@ -164,7 +164,7 @@ export function Hero() {
           </div>
 
           {/* Left Column Floating Stack: Status Card (Desktop >= lg, clear below DESIGNER) */}
-          <div className="pointer-events-auto absolute left-0 top-[138px] xl:top-[168px] bottom-5 z-[2] hidden w-[245px] xl:w-[285px] lg:flex flex-col justify-start">
+          <div className="pointer-events-auto absolute left-0 top-[138px] xl:top-[168px] lg:[@media(max-height:780px)]:top-[146px] xl:[@media(max-height:780px)]:top-[148px] bottom-5 z-[2] hidden w-[245px] xl:w-[285px] lg:flex flex-col justify-start">
             <div className="rounded-[20px] border border-border bg-card/90 p-4 xl:p-5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.28)] backdrop-blur-md">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
@@ -197,7 +197,7 @@ export function Hero() {
 
           {/* Centered Mail & Identity Block Overlapping Lower Subject Portrait */}
           <div className="pointer-events-auto absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-[4]">
-            <div className="w-fit flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#141414]/95 text-[#F5F5F0] border border-white/25 py-1.5 pl-1.5 pr-2 sm:py-2 sm:pl-2 sm:pr-2.5 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.1)] backdrop-blur-md">
+            <div className="w-max flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#141414]/95 text-[#F5F5F0] border border-white/25 py-1.5 pl-1.5 pr-2 sm:py-2 sm:pl-2 sm:pr-2.5 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.1)] backdrop-blur-md">
               <span className="relative flex-shrink-0">
                 <Image
                   src={avatarImg}
@@ -220,7 +220,7 @@ export function Hero() {
               <a
                 href="mailto:mohammadsaquib693@gmail.com"
                 title="Drop a hello: mohammadsaquib693@gmail.com"
-                className="ml-0.5 sm:ml-1 grid w-10 h-10 sm:w-11 sm:h-11 place-items-center rounded-full bg-white/15 hover:bg-accent-solid text-white transition-colors"
+                className="flex-shrink-0 ml-0.5 sm:ml-1 grid w-10 h-10 sm:w-11 sm:h-11 place-items-center rounded-full bg-white/15 hover:bg-accent-solid text-white transition-colors"
               >
                 <span className="sr-only">Email Mohammad Saquib</span>
                 <Mail className="w-4 h-4" aria-hidden="true" />
@@ -229,7 +229,7 @@ export function Hero() {
           </div>
 
           {/* Right Column Floating Stack: Animated "Craft" Specialty Card + Circular Scroll Button (Desktop >= lg) */}
-          <div className="pointer-events-auto absolute right-0 top-[138px] xl:top-[168px] bottom-5 z-[2] hidden w-[232px] xl:w-[258px] lg:flex flex-col items-end justify-between gap-3">
+          <div className="pointer-events-auto absolute right-0 top-[138px] xl:top-[168px] lg:[@media(max-height:780px)]:top-[146px] xl:[@media(max-height:780px)]:top-[148px] bottom-5 z-[2] hidden w-[232px] xl:w-[258px] lg:flex flex-col items-end justify-between gap-3">
             <div
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
@@ -285,7 +285,7 @@ export function Hero() {
             <a
               href="#projects"
               aria-label="Scroll down to see more work"
-              className="group relative grid w-[108px] h-[108px] place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="group relative grid w-[104px] h-[104px] xl:w-[114px] xl:h-[114px] [@media(max-height:780px)]:w-[94px] [@media(max-height:780px)]:h-[94px] place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <svg
                 aria-hidden="true"
@@ -300,9 +300,9 @@ export function Hero() {
                 </defs>
                 <text
                   className="fill-current font-mono font-bold"
-                  style={{ fontSize: "6.4px", letterSpacing: "0.11em" }}
+                  style={{ fontSize: "7.2px", letterSpacing: "0.08em" }}
                 >
-                  <textPath href="#hero-stamp-circle">
+                  <textPath href="#hero-stamp-circle" textLength="232">
                     SCROLL DOWN · SEE MORE WORK ·{" "}
                   </textPath>
                 </text>
@@ -322,7 +322,7 @@ export function Hero() {
               <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#B8B8B2]">
                 Craft
               </span>
-              <span className="overflow-hidden inline-flex items-center h-5" aria-hidden="true">
+              <span className="overflow-hidden inline-flex items-center h-6" aria-hidden="true">
                 <span key={craftIdx} className="animate-craft-word font-display text-xs font-semibold text-[#F5F5F0] whitespace-nowrap">
                   {activeCraft.primary}{" "}
                   <span className="font-editorial italic text-[#FF5C35]">{activeCraft.emphasis}</span>

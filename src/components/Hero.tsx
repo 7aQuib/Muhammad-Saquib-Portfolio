@@ -284,7 +284,6 @@ export function Hero() {
 
             <a
               href="#projects"
-              aria-label="Scroll down to see more work"
               className="group relative grid w-[104px] h-[104px] xl:w-[114px] xl:h-[114px] [@media(max-height:780px)]:w-[94px] [@media(max-height:780px)]:h-[94px] place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <svg
@@ -309,6 +308,7 @@ export function Hero() {
               </svg>
               <span className="grid w-11 h-11 place-items-center rounded-full bg-foreground text-base text-background transition-colors duration-300 group-hover:bg-accent-solid group-hover:text-white shadow-md">
                 <span aria-hidden="true">↓</span>
+                <span className="sr-only">Scroll down to see more work</span>
               </span>
             </a>
           </div>

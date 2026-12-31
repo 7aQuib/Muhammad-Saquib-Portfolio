@@ -31,6 +31,9 @@ const TIMELINE_OPTIONS = [
   "Just exploring",
 ];
 
+const BRIEF_INPUT_CLASS =
+  "inline-block border-b border-foreground/30 bg-transparent px-1.5 py-0.5 text-accent font-semibold placeholder:font-normal placeholder:text-muted-foreground/70 outline-none focus:outline-none focus-visible:outline-none focus:border-accent focus:shadow-[0_1.5px_0_0_var(--color-accent)] transition-[border-color,box-shadow]";
+
 const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/muhammad-saquib-ansari-823621381/" },
   { label: "Behance", href: "https://www.behance.net/ansarisaquib3" },
@@ -364,7 +367,7 @@ export function Contact() {
                       onChange={(e) => setName(e.target.value)}
                       aria-label="Your name"
                       placeholder="your name"
-                      className="inline-block w-[12ch] sm:w-[14ch] border-b border-foreground/30 focus:border-accent bg-transparent px-1.5 py-0.5 text-accent font-semibold placeholder:font-normal placeholder:text-muted-foreground/70 focus:outline-none transition-colors"
+                      className={`${BRIEF_INPUT_CLASS} w-[12ch] sm:w-[14ch]`}
                     />
                     <span> from </span>
                     <input
@@ -376,7 +379,7 @@ export function Contact() {
                       onChange={(e) => setCompany(e.target.value)}
                       aria-label="Your company or brand"
                       placeholder="your brand"
-                      className="inline-block w-[12ch] sm:w-[14ch] border-b border-foreground/30 focus:border-accent bg-transparent px-1.5 py-0.5 text-accent font-semibold placeholder:font-normal placeholder:text-muted-foreground/70 focus:outline-none transition-colors"
+                      className={`${BRIEF_INPUT_CLASS} w-[12ch] sm:w-[14ch]`}
                     />
                     <span>. Reach me at </span>
                     <input
@@ -389,7 +392,7 @@ export function Contact() {
                       onChange={(e) => setEmail(e.target.value)}
                       aria-label="Your email address"
                       placeholder="your@email.com"
-                      className="inline-block w-[16ch] sm:w-[20ch] border-b border-foreground/30 focus:border-accent bg-transparent px-1.5 py-0.5 text-accent font-semibold placeholder:font-normal placeholder:text-muted-foreground/70 focus:outline-none transition-colors"
+                      className={`${BRIEF_INPUT_CLASS} w-[16ch] sm:w-[20ch]`}
                     />
                     <span>.</span>
                   </div>
@@ -498,7 +501,7 @@ export function Contact() {
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Links, references, deliverables, or the wild idea..."
-                      className="mt-2 block w-full resize-none border-b border-border focus:border-accent bg-transparent py-2 font-sans text-[15px] leading-relaxed text-foreground placeholder:text-muted-foreground/70 focus:outline-none transition-colors"
+                      className="mt-2 block w-full resize-none border-b border-border bg-transparent py-2 font-sans text-[15px] leading-relaxed text-foreground placeholder:text-muted-foreground/70 outline-none focus:outline-none focus-visible:outline-none focus:border-accent focus:shadow-[0_1.5px_0_0_var(--color-accent)] transition-[border-color,box-shadow]"
                     />
                   </div>
 
